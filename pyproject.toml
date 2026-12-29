@@ -22,17 +22,21 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
+    "httpx>=0.27",
 ]
 ui = [
     "fastapi>=0.111",
     "uvicorn>=0.30",
 ]
 
+[project.scripts]
+course-studio = "course_sim.studio_api:run_studio"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-course_sim = ["fixtures/*.json"]
+course_sim = ["fixtures/*.json", "studio/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

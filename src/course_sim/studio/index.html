@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Golf Course Architect Studio — Bellman DP Counterfactual Sandbox</title>
+<style>
+  :root {
+    --bg-app: #0b1220;
+    --bg-panel: #111b2e;
+    --bg-card: #16233b;
+    --bg-input: #0e1729;
+    --border: #243554;
+    --text-main: #eef4ff;
+    --text-muted: #93a7c8;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --blue: #3b82f6;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    background: var(--bg-app); color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  .app-shell {
+    display: grid;
+    grid-template-rows: 54px 1fr;
+    height: 100vh; width: 100vw;
+  }
+  /* Header */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; background: #0d1627; border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+  }
+  .brand-dot {
+    width: 11px; height: 11px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7); flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 14.5px; font-weight: 700; margin: 0; white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+  .badge {
+    font-size: 10.5px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+    white-space: nowrap;
+  }
+  .topbar-controls {
+    display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+  }
+  select, button, input[type="number"] {
+    font-family: inherit; font-size: 12px; color: var(--text-main);
+  }
+  .select-preset {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 10px; min-width: 240px; cursor: pointer; font-weight: 600;
+  }
+  .btn {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 10px; cursor: pointer; font-weight: 600; transition: all 0.12s ease;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .btn:hover { background: #1e2f4f; border-color: #3b5380; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #052e1c;
+  }
+  .btn-primary:hover { background: #34d399; border-color: #34d399; }
+  .btn-danger {
+    background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5;
+  }
+  .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+  .btn-blue {
+    background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.5); color: #93c5fd;
+  }
+  .btn-blue:hover { background: rgba(59, 130, 246, 0.28); }
+  .status-pill {
+    font-size: 11px; padding: 4px 9px; border-radius: 999px;
+    background: #13223b; border: 1px solid var(--border); color: var(--text-muted);
+    min-width: 145px; text-align: center;
+  }
+  .status-pill.busy { color: #fde68a; border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.12); }
+
+  /* 3-column Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 276px 1fr 346px;
+    height: calc(100vh - 54px);
+    overflow: hidden;
+  }
+  .panel {
+    background: var(--bg-panel); overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .panel-left { border-right: 1px solid var(--border); }
+  .panel-right { border-left: 1px solid var(--border); }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 11px;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--text-muted); margin: 0 0 8px 0; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* Tool Grid */
+  .tool-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .tool-btn {
+    padding: 7px 8px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--bg-input); color: var(--text-main); cursor: pointer;
+    font-size: 11.5px; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 6px;
+    transition: all 0.12s ease;
+  }
+  .tool-btn:hover { border-color: #466396; background: #162542; }
+  .tool-btn.active {
+    background: rgba(16, 185, 129, 0.18); border-color: var(--accent); color: #a7f3d0;
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+  }
+  .tool-btn.active-del {
+    background: rgba(239, 68, 68, 0.18); border-color: var(--red); color: #fecaca;
+  }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+
+  /* Sliders & Forms */
+  .ctrl-row {
+    display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px;
+  }
+  .ctrl-row:last-child { margin-bottom: 0; }
+  .ctrl-label {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted);
+  }
+  .ctrl-label strong { color: var(--text-main); font-weight: 600; }
+  input[type="range"] {
+    width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px;
+  }
+  .mini-chips {
+    display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px;
+  }
+  .chip {
+    font-size: 10.5px; padding: 3px 7px; border-radius: 5px; cursor: pointer;
+    background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
+  }
+  .chip:hover { color: var(--text-main); border-color: #4b699e; }
+  .chip.active { background: rgba(59, 130, 246, 0.2); border-color: var(--blue); color: #bfdbfe; }
+  .check-row {
+    display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-main);
+    margin-bottom: 5px; cursor: pointer;
+  }
+  .check-row input { accent-color: var(--accent); cursor: pointer; }
+
+  /* Center Canvas Container */
+  .canvas-stage {
+    position: relative; background: #0c1f16; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #holeCanvas {
+    width: 100%; height: 100%; display: block; cursor: grab;
+  }
+  #holeCanvas.mode-add { cursor: crosshair; }
+  #holeCanvas.mode-delete { cursor: not-allowed; }
+  #holeCanvas.dragging { cursor: grabbing; }
+
+  .hud-top {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 10px;
+  }
+  .hud-pill {
+    background: rgba(11, 18, 32, 0.86); border: 1px solid rgba(56, 82, 126, 0.7);
+    backdrop-filter: blur(6px); border-radius: 8px; padding: 6px 10px;
+    font-size: 11.5px; color: var(--text-main); pointer-events: auto;
+  }
+  .warning-pill {
+    background: rgba(127, 29, 29, 0.90); border: 1px solid #ef4444; color: #fecaca;
+    border-radius: 8px; padding: 6px 11px; font-size: 11.5px; font-weight: 600;
+    display: none; max-width: 420px;
+  }
+  .hud-bottom {
+    position: absolute; bottom: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+  }
+  .legend-bar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    background: rgba(11, 18, 32, 0.86); border: 1px solid rgba(56, 82, 126, 0.7);
+    backdrop-filter: blur(6px); border-radius: 8px; padding: 5px 10px; font-size: 11px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* Right Panel KPIs & Tables */
+  .kpi-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .kpi-box {
+    background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 8px 9px;
+  }
+  .kpi-label { font-size: 10.5px; color: var(--text-muted); margin-bottom: 3px; }
+  .kpi-val { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .kpi-delta { font-size: 11px; font-weight: 600; margin-top: 2px; }
+  .delta-good { color: #34d399; }
+  .delta-bad { color: #f87171; }
+  .delta-neutral { color: #94a3b8; }
+
+  table.cohort-tbl {
+    width: 100%; border-collapse: collapse; font-size: 11.3px;
+  }
+  table.cohort-tbl th {
+    text-align: left; padding: 5px 4px; color: var(--text-muted);
+    border-bottom: 1px solid var(--border); font-weight: 600; font-size: 10.5px;
+  }
+  table.cohort-tbl td {
+    padding: 6px 4px; border-bottom: 1px solid rgba(36, 53, 84, 0.55);
+  }
+  table.cohort-tbl tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .club-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700;
+    background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+  }
+
+  .sweep-row {
+    display: grid; grid-template-columns: 118px 1fr 52px; align-items: center; gap: 6px;
+    margin-bottom: 5px; font-size: 11px;
+  }
+  .sweep-bar-bg {
+    height: 11px; background: var(--bg-input); border-radius: 4px; position: relative; overflow: hidden;
+  }
+  .sweep-bar-fill {
+    position: absolute; top: 0; bottom: 0; border-radius: 3px;
+  }
+  .inspector-empty {
+    color: var(--text-muted); font-size: 11.5px; line-height: 1.45;
+  }
+  .foot-note {
+    font-size: 10.5px; color: #64748b; line-height: 1.4; padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Golf Course Architect Studio</h1>
+      <span class="badge">Bellman DP · Part 3</span>
+    </div>
+    <div class="topbar-controls">
+      <select id="presetSelect" class="select-preset" title="Choose a real OpenStreetMap PGA Tour hole or canonical template"></select>
+      <button id="btnUndo" class="btn" title="Undo last geometry edit" disabled>↶ Undo</button>
+      <button id="btnRedo" class="btn" title="Redo geometry edit" disabled>↷ Redo</button>
+      <button id="btnSnapshot" class="btn btn-blue" title="Lock current simulation as the counterfactual baseline">📌 Set Baseline</button>
+      <button id="btnReset" class="btn" title="Reset hole to unmodified preset">↺ Reset</button>
+      <button id="btnExport" class="btn" title="Download current edited hole JSON">⬇ JSON</button>
+      <div id="statusPill" class="status-pill">Ready</div>
+    </div>
+  </header>
+
+  <!-- 3-COLUMN INTERACTIVE WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT TOOL RAIL -->
+    <aside class="panel panel-left">
+      <div class="card">
+        <div class="card-title">1. Canvas Edit Tools</div>
+        <div class="tool-grid" id="toolGrid">
+          <button class="tool-btn active" data-mode="select"><span>↖</span> Select / Drag</button>
+          <button class="tool-btn" data-mode="delete"><span>✕</span> Delete Hazard</button>
+          <button class="tool-btn" data-mode="add_fairway_bunker"><span class="swatch" style="background:#e8d59b"></span> + FW Bunker</button>
+          <button class="tool-btn" data-mode="add_greenside_bunker"><span class="swatch" style="background:#f3e2ad"></span> + GS Bunker</button>
+          <button class="tool-btn" data-mode="add_water"><span class="swatch" style="background:#1d6fa5"></span> + Water</button>
+          <button class="tool-btn" data-mode="add_trees_ob"><span class="swatch" style="background:#1b3b24;border:1px solid #4ade80"></span> + Trees / OB</button>
+        </div>
+        <div style="margin-top:7px;font-size:11px;color:var(--text-muted);line-height:1.35;">
+          Drag <strong>Tee</strong>, <strong>Pin</strong>, <strong>Green</strong>, or any <strong>Hazard</strong> directly. Press <code>Del</code> to remove selected hazard.
+        </div>
+      </div>
+
+      <div class="card" id="inspectorCard">
+        <div class="card-title">
+          <span>2. Selected Element</span>
+          <span id="selTag" style="color:#6ee7b7;font-weight:700;">None</span>
+        </div>
+        <div id="inspectorBody" class="inspector-empty">
+          Click any bunker, water hazard, tee box, pin, or green on the canvas to inspect, resize, rotate, or delete it.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Fairway &amp; Conditions</div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Landing Fairway Width</span><strong id="lblPinch">1.00×</strong></div>
+          <input id="slPinch" type="range" min="0.65" max="1.25" step="0.02" value="1.00" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Wind Speed</span><strong id="lblWindSpd">0 mph</strong></div>
+          <input id="slWindSpd" type="range" min="0" max="25" step="1" value="0" />
+          <div class="mini-chips" id="windPresets">
+            <span class="chip active" data-spd="0" data-deg="90">Calm</span>
+            <span class="chip" data-spd="15" data-deg="90">15 L→R</span>
+            <span class="chip" data-spd="15" data-deg="270">15 R→L</span>
+            <span class="chip" data-spd="15" data-deg="0">15 Head</span>
+            <span class="chip" data-spd="15" data-deg="180">15 Tail</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Wind From Bearing</span><strong id="lblWindDeg">90° (L→R)</strong></div>
+          <input id="slWindDeg" type="range" min="0" max="360" step="15" value="90" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Turf Firmness</span><strong id="lblFirm">Tour Medium</strong></div>
+          <div class="mini-chips" id="firmChips">
+            <span class="chip" data-firm="soft">Soft</span>
+            <span class="chip active" data-firm="tour_medium">Tour Med</span>
+            <span class="chip" data-firm="firm_major">Firm Major</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Rough Severity</span><strong id="lblRough">1.00×</strong></div>
+          <input id="slRough" type="range" min="0.80" max="1.60" step="0.05" value="1.00" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Overlays &amp; Solver</div>
+        <label class="check-row"><input id="chkHeatmap" type="checkbox" /> Bellman V*(x,y) Heatmap</label>
+        <label class="check-row"><input id="chkEllipses" type="checkbox" checked /> 1.5σ Dispersion Ellipses</label>
+        <label class="check-row"><input id="chkAim" type="checkbox" checked /> Optimal Aim Lines</label>
+        <label class="check-row"><input id="chkGrid" type="checkbox" checked /> 50-yd Reference Grid</label>
+        <label class="check-row"><input id="chkAutoSim" type="checkbox" checked /> Auto-Simulate on Edit</label>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button id="btnSimFast" class="btn btn-primary" style="flex:1;justify-content:center;">▶ Simulate</button>
+          <button id="btnSimFull" class="btn" title="Run full 6-yd DP + 1,500 Monte Carlo rounds">1.5k MC</button>
+        </div>
+        <button id="btnQuickSweep" class="btn btn-blue" style="width:100%;justify-content:center;margin-top:6px;">⚡ Run 4-Lever Quick Sweep</button>
+      </div>
+    </aside>
+
+    <!-- CENTER INTERACTIVE HTML5 CANVAS -->
+    <section class="canvas-stage">
+      <canvas id="holeCanvas"></canvas>
+      <div class="hud-top">
+        <div class="hud-pill" id="holeMetaHud">Loading hole...</div>
+        <div class="warning-pill" id="warningBanner"></div>
+      </div>
+      <div class="hud-bottom">
+        <div class="hud-pill" id="cursorHud">Cursor: —</div>
+        <div class="legend-bar">
+          <span class="legend-item"><span class="dot" style="background:#ef4444"></span> Bomber</span>
+          <span class="legend-item"><span class="dot" style="background:#3b82f6"></span> Precision</span>
+          <span class="legend-item"><span class="dot" style="background:#10b981"></span> Balanced Elite</span>
+          <span class="legend-item"><span class="dot" style="background:#f59e0b"></span> Scratch</span>
+          <span class="legend-item"><span class="dot" style="background:#fff;border:1px solid #000"></span> Tee</span>
+          <span class="legend-item"><span class="dot" style="background:#dc2626;border:1px solid #fff"></span> Pin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT ANALYTICS & COUNTERFACTUAL PANEL -->
+    <aside class="panel panel-right">
+      <div class="card">
+        <div class="card-title">
+          <span>Counterfactual KPIs</span>
+          <span id="baseStatus" style="font-size:10.5px;color:#93c5fd;">Baseline = Preset</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Tour Field E[Strokes]</div>
+            <div class="kpi-val" id="kpiField">—</div>
+            <div class="kpi-delta delta-neutral" id="kpiFieldDelta">Δ 0.000 vs base</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Bomber Edge (P − B)</div>
+            <div class="kpi-val" id="kpiEdge">—</div>
+            <div class="kpi-delta delta-neutral" id="kpiEdgeDelta">Δ 0.000 vs base</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Skill Sep (Scr − Elite)</div>
+            <div class="kpi-val" id="kpiSep">—</div>
+            <div class="kpi-delta delta-neutral" id="kpiSepDelta">Δ 0.000 vs base</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Min Fairway / Hazards</div>
+            <div class="kpi-val" id="kpiGeom">—</div>
+            <div class="kpi-delta delta-neutral" id="kpiGeomSub">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Cohort Bellman Strategy</span>
+          <span id="modeBadge" style="color:#6ee7b7;font-size:10px;">Exact DP</span>
+        </div>
+        <table class="cohort-tbl">
+          <thead>
+            <tr>
+              <th>Cohort</th>
+              <th>Club</th>
+              <th class="num">E[Str]</th>
+              <th class="num">Δ Base</th>
+              <th class="num">FW%</th>
+              <th class="num">Haz%</th>
+              <th class="num">Adapt</th>
+            </tr>
+          </thead>
+          <tbody id="cohortTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" id="sweepCard" style="display:none;">
+        <div class="card-title">
+          <span>4-Lever Quick Counterfactual Sweep</span>
+          <span id="sweepTime" style="font-size:10px;color:var(--text-muted);"></span>
+        </div>
+        <div id="sweepBody"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Heatmap Focus Cohort</div>
+        <select id="heatmapCohortSelect" style="width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;padding:5px 8px;">
+          <option value="tour_bomber">TOUR Bomber (308.5 yd, 3.48°)</option>
+          <option value="tour_precision">TOUR Precision (295.2 yd, 3.16°)</option>
+          <option value="tour_balanced_elite">TOUR Balanced Elite (309.1 yd, 3.09°)</option>
+          <option value="scratch_amateur">Scratch Amateur (265.0 yd, 4.38°)</option>
+        </select>
+        <div class="foot-note" style="margin-top:8px;">
+          Real holes © OpenStreetMap contributors (ODbL).<br/>
+          Source-Available Non-Commercial License © Aaron Partin (<code>apartin2</code>). Commercial use requires a separate paid license.
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  // -------------------------------------------------------------------------
+  // State
+  // -------------------------------------------------------------------------
+  const state = {
+    presetId: null,
+    scene: null,
+    initialSceneJson: null,
+    history: [],
+    historyIdx: -1,
+    mode: "select", // select | delete | add_fairway_bunker | add_greenside_bunker | add_water | add_trees_ob
+    selected: null, // { type: 'tee' | 'pin' | 'green' | 'hazard', id?: string }
+    hover: null,
+    drag: null,
+    conditions: {
+      wind_speed_mph: 0,
+      wind_from_deg: 90,
+      firmness: "tour_medium",
+      rough_severity: 1.0,
+      altitude_ft: 0.0,
+    },
+    simResult: null,
+    baselineResult: null,
+    simPending: false,
+    simTimer: null,
+    view: { scale: 1, offX: 0, offY: 0, xMin: -20, xMax: 460, yMin: -70, yMax: 70 },
+    customCounter: 1,
+  };
+
+  const COHORT_COLORS = {
+    tour_bomber: "#ef4444",
+    tour_precision: "#3b82f6",
+    tour_balanced_elite: "#10b981",
+    scratch_amateur: "#f59e0b",
+  };
+  const COHORT_SHORT = {
+    tour_balanced_elite: "Balanced Elite",
+    tour_bomber: "TOUR Bomber",
+    tour_precision: "TOUR Precision",
+    scratch_amateur: "Scratch Am",
+  };
+  const HAZARD_STYLE = {
+    fairway_bunker: { fill: "#e8d59b", stroke: "#b79e5e", label: "Fairway Bunker" },
+    greenside_bunker: { fill: "#f3e2ad", stroke: "#c4ad6c", label: "Greenside Bunker" },
+    water: { fill: "#1d6fa5", stroke: "#60a5fa", label: "Water Hazard" },
+    trees_ob: { fill: "#173620", stroke: "#2f6b41", label: "Trees / OB" },
+  };
+
+  const canvas = document.getElementById("holeCanvas");
+  const ctx = canvas.getContext("2d");
+
+  // -------------------------------------------------------------------------
+  // Coordinate Transforms (World Yards <-> Canvas CSS Pixels)
+  // -------------------------------------------------------------------------
+  function computeViewport() {
+    if (!state.scene) return;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(200, rect.width);
+    const h = Math.max(200, rect.height);
+    const [xMin, xMax] = state.scene.x_bounds;
+    const [yMin, yMax] = state.scene.y_bounds;
+    const padX = 36, padY = 42;
+    const worldW = Math.max(50, xMax - xMin);
+    const worldH = Math.max(40, yMax - yMin);
+    const scale = Math.min((w - 2 * padX) / worldW, (h - 2 * padY) / worldH);
+    const offX = (w - worldW * scale) * 0.5 - xMin * scale;
+    const offY = (h - worldH * scale) * 0.5 + yMax * scale; // +y is UP on screen (golfer's LEFT)
+    state.view = { scale, offX, offY, xMin, xMax, yMin, yMax, w, h };
+  }
+
+  function w2c(x, y) {
+    return [x * state.view.scale + state.view.offX, state.view.offY - y * state.view.scale];
+  }
+  function c2w(px, py) {
+    return [(px - state.view.offX) / state.view.scale, (state.view.offY - py) / state.view.scale];
+  }
+
+  // -------------------------------------------------------------------------
+  // Geometry Helpers on Client (60 FPS live editing)
+  // -------------------------------------------------------------------------
+  function getTransformedHazardRing(h) {
+    if (h.shape === "polygon" && h.coords && h.coords.length >= 3) {
+      const rad = (h.rot_deg || 0) * Math.PI / 180;
+      const cos = Math.cos(rad), sin = Math.sin(rad);
+      const sx = h.scale_x || 1, sy = h.scale_y || 1;
+      return h.coords.map(([x, y]) => {
+        const lx = (x - h.cx) * sx;
+        const ly = (y - h.cy) * sy;
+        const rx = lx * cos - ly * sin;
+        const ry = lx * sin + ly * cos;
+        return [h.cx + rx + (h.dx || 0), h.cy + ry + (h.dy || 0)];
+      });
+    }
+    const n = 28;
+    const rad = ((h.angle_deg || 0) + (h.rot_deg || 0)) * Math.PI / 180;
+    const cos = Math.cos(rad), sin = Math.sin(rad);
+    const rx = Math.max(2, (h.rx || 10) * (h.scale_x || 1));
+    const ry = Math.max(2, (h.ry || 5) * (h.scale_y || 1));
+    const cx = h.cx + (h.dx || 0), cy = h.cy + (h.dy || 0);
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const t = (2 * Math.PI * i) / n;
+      const lx = rx * Math.cos(t), ly = ry * Math.sin(t);
+      pts.push([cx + lx * cos - ly * sin, cy + lx * sin + ly * cos]);
+    }
+    return pts;
+  }
+
+  function getTransformedGreenRing() {
+    const dx = state.scene.green_dx || 0, dy = state.scene.green_dy || 0;
+    return state.scene.green_coords.map(([x, y]) => [x + dx, y + dy]);
+  }
+
+  function pointInRing(px, py, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function hitTest(wx, wy) {
+    if (!state.scene) return null;
+    const tol = 11 / Math.max(0.5, state.view.scale);
+    // 1. Pin (highest priority)
+    const [px, py] = state.scene.pin_xy;
+    if (Math.hypot(wx - px, wy - py) <= tol) return { type: "pin" };
+    // 2. Tee
+    const [tx, ty] = state.scene.tee_xy;
+    if (Math.hypot(wx - tx, wy - ty) <= tol) return { type: "tee" };
+    // 3. Hazards (reverse order so newly added sit on top)
+    for (let i = state.scene.hazards.length - 1; i >= 0; i--) {
+      const h = state.scene.hazards[i];
+      const ring = getTransformedHazardRing(h);
+      if (pointInRing(wx, wy, ring)) return { type: "hazard", id: h.id };
+    }
+    // 4. Green complex
+    const gr = getTransformedGreenRing();
+    if (pointInRing(wx, wy, gr)) return { type: "green" };
+    return null;
+  }
+
+  // -------------------------------------------------------------------------
+  // History (Undo / Redo)
+  // -------------------------------------------------------------------------
+  function pushHistory() {
+    const snap = JSON.stringify(state.scene);
+    state.history = state.history.slice(0, state.historyIdx + 1);
+    state.history.push(snap);
+    if (state.history.length > 40) state.history.shift();
+    state.historyIdx = state.history.length - 1;
+    updateUndoRedoButtons();
+  }
+  function updateUndoRedoButtons() {
+    document.getElementById("btnUndo").disabled = state.historyIdx <= 0;
+    document.getElementById("btnRedo").disabled = state.historyIdx >= state.history.length - 1;
+  }
+
+  // -------------------------------------------------------------------------
+  // Canvas Rendering
+  // -------------------------------------------------------------------------
+  function drawRing(ring, fill, stroke, lineWidth = 1.4, dash = []) {
+    if (!ring || ring.length < 3) return;
+    ctx.save();
+    ctx.beginPath();
+    const [x0, y0] = w2c(ring[0][0], ring[0][1]);
+    ctx.moveTo(x0, y0);
+    for (let i = 1; i < ring.length; i++) {
+      const [xi, yi] = w2c(ring[i][0], ring[i][1]);
+      ctx.lineTo(xi, yi);
+    }
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.setLineDash(dash); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function heatColor(t) {
+    // Clean plasma-like ramp: low strokes (emerald/cyan) -> mid (gold) -> high strokes (crimson)
+    const c = Math.max(0, Math.min(1, t));
+    let r, g, b;
+    if (c < 0.5) {
+      const u = c * 2;
+      r = Math.round(16 + u * 234);
+      g = Math.round(185 + u * 25);
+      b = Math.round(129 - u * 99);
+    } else {
+      const u = (c - 0.5) * 2;
+      r = Math.round(250 - u * 25);
+      g = Math.round(210 - u * 165);
+      b = Math.round(30 + u * 25);
+    }
+    return `rgba(${r},${g},${b},0.46)`;
+  }
+
+  function drawWindCompass(w) {
+    const cx = w - 42, cy = 72, r = 22;
+    ctx.save();
+    ctx.fillStyle = "rgba(11,18,32,0.82)";
+    ctx.strokeStyle = "rgba(71,105,158,0.8)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#93a7c8"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(`${state.conditions.wind_speed_mph}mph`, cx, cy + r + 12);
+    if (state.conditions.wind_speed_mph > 0.5) {
+      // wind_from_deg: 0=Headwind (-x), 90=From Left (+y -> -y), 180=Tailwind (+x)
+      const rad = (state.conditions.wind_from_deg * Math.PI) / 180;
+      const vx = -Math.cos(rad);
+      const vy = -Math.sin(rad); // world +y is up -> screen -y
+      const sx = vx, sy = -vy;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(cx - sx * 13, cy - sy * 13);
+      ctx.lineTo(cx + sx * 13, cy + sy * 13);
+      ctx.stroke();
+      const ang = Math.atan2(sy, sx);
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(cx + sx * 15, cy + sy * 15);
+      ctx.lineTo(cx + sx * 15 - 7 * Math.cos(ang - 0.5), cy + sy * 15 - 7 * Math.sin(ang - 0.5));
+      ctx.lineTo(cx + sx * 15 - 7 * Math.cos(ang + 0.5), cy + sy * 15 - 7 * Math.sin(ang + 0.5));
+      ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = "#64748b"; ctx.font = "9px sans-serif";
+      ctx.fillText("CALM", cx, cy + 3);
+    }
+    ctx.restore();
+  }
+
+  function renderCanvas() {
+    if (!state.scene) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const cw = Math.max(200, Math.floor(rect.width * dpr));
+    const ch = Math.max(200, Math.floor(rect.height * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw; canvas.height = ch;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    computeViewport();
+
+    const { w, h, xMin, xMax, yMin, yMax, scale } = state.view;
+
+    // 1. Background rough canvas
+    ctx.fillStyle = "#2f5e2c";
+    ctx.fillRect(0, 0, w, h);
+
+    // Outer corridor OB shade
+    const [bx0, byTop] = w2c(xMin, yMax);
+    const [bx1, byBot] = w2c(xMax, yMin);
+    ctx.fillStyle = "#17331c";
+    ctx.fillRect(0, 0, w, byTop);
+    ctx.fillRect(0, byBot, w, h - byBot);
+    ctx.fillRect(bx0, byTop, bx1 - bx0, 8 * scale);
+    ctx.fillRect(bx0, byBot - 8 * scale, bx1 - bx0, 8 * scale);
+
+    // 2. Optional 50-yd Reference Grid
+    if (document.getElementById("chkGrid").checked) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.09)";
+      ctx.lineWidth = 1;
+      ctx.font = "10px sans-serif";
+      ctx.fillStyle = "rgba(226,232,240,0.45)";
+      const startX = Math.ceil(xMin / 50) * 50;
+      for (let gx = startX; gx <= xMax; gx += 50) {
+        const [cx] = w2c(gx, 0);
+        ctx.beginPath(); ctx.moveTo(cx, byTop); ctx.lineTo(cx, byBot); ctx.stroke();
+        ctx.fillText(`${gx}y`, cx + 3, byBot - 11);
+      }
+      for (let gy = -60; gy <= 60; gy += 30) {
+        const [, cy] = w2c(0, gy);
+        ctx.beginPath(); ctx.moveTo(bx0, cy); ctx.lineTo(bx1, cy); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3. Trees / OB polygons
+    for (const haz of state.scene.hazards.filter(z => z.kind === "trees_ob")) {
+      const isSel = state.selected?.type === "hazard" && state.selected.id === haz.id;
+      const isHov = state.hover?.type === "hazard" && state.hover.id === haz.id;
+      drawRing(getTransformedHazardRing(haz), HAZARD_STYLE.trees_ob.fill, isSel ? "#facc15" : (isHov ? "#86efac" : HAZARD_STYLE.trees_ob.stroke), isSel ? 2.6 : 1.2);
+    }
+
+    // 4. Fairway polygons (use effective pinched rings from latest simulation if pinch != 1)
+    const fwRings = (state.simResult && Math.abs(state.scene.pinch_factor - 1.0) > 0.005)
+      ? state.simResult.hole_summary.effective_fairway_rings
+      : state.scene.fairway_rings;
+    for (const ring of fwRings) {
+      drawRing(ring, "#6ab845", "#86d462", 1.2);
+    }
+
+    // 5. Water hazards
+    for (const haz of state.scene.hazards.filter(z => z.kind === "water")) {
+      const isSel = state.selected?.type === "hazard" && state.selected.id === haz.id;
+      const isHov = state.hover?.type === "hazard" && state.hover.id === haz.id;
+      drawRing(getTransformedHazardRing(haz), HAZARD_STYLE.water.fill, isSel ? "#facc15" : (isHov ? "#93c5fd" : HAZARD_STYLE.water.stroke), isSel ? 2.8 : 1.4);
+    }
+
+    // 6. Fairway & Greenside Bunkers
+    for (const haz of state.scene.hazards.filter(z => z.kind === "fairway_bunker" || z.kind === "greenside_bunker")) {
+      const st = HAZARD_STYLE[haz.kind];
+      const isSel = state.selected?.type === "hazard" && state.selected.id === haz.id;
+      const isHov = state.hover?.type === "hazard" && state.hover.id === haz.id;
+      drawRing(getTransformedHazardRing(haz), st.fill, isSel ? "#facc15" : (isHov ? "#ffffff" : st.stroke), isSel ? 2.8 : 1.4);
+    }
+
+    // 7. Putting Green
+    const greenRing = getTransformedGreenRing();
+    const isGreenSel = state.selected?.type === "green";
+    const isGreenHov = state.hover?.type === "green";
+    drawRing(greenRing, "#a4e672", isGreenSel ? "#facc15" : (isGreenHov ? "#ffffff" : "#dcfce7"), isGreenSel ? 2.8 : 1.6);
+
+    // 8. Optional Bellman DP V*(x, y) Value Heatmap Overlay
+    if (document.getElementById("chkHeatmap").checked && state.simResult && state.simResult.heatmap) {
+      const hm = state.simResult.heatmap;
+      const xs = hm.xs, ys = hm.ys, vals = hm.values;
+      const dx = xs.length > 1 ? (xs[1] - xs[0]) : 10;
+      const dy = ys.length > 1 ? (ys[1] - ys[0]) : 10;
+      const span = Math.max(0.05, hm.vmax - hm.vmin);
+      for (let iy = 0; iy < ys.length; iy++) {
+        for (let ix = 0; ix < xs.length; ix++) {
+          const v = vals[iy][ix];
+          const [cx, cy] = w2c(xs[ix] - dx * 0.5, ys[iy] + dy * 0.5);
+          ctx.fillStyle = heatColor((v - hm.vmin) / span);
+          ctx.fillRect(cx, cy, dx * scale + 0.6, dy * scale + 0.6);
+        }
+      }
+    }
+
+    // 9. Dispersion Ellipses & Aim Lines from Latest Bellman DP Simulation
+    if (state.simResult && state.simResult.cohorts) {
+      const showEll = document.getElementById("chkEllipses").checked;
+      const showAim = document.getElementById("chkAim").checked;
+      const [tx, ty] = state.scene.tee_xy;
+      const [tcx, tcy] = w2c(tx, ty);
+      const order = ["scratch_amateur", "tour_balanced_elite", "tour_precision", "tour_bomber"];
+      for (const cid of order) {
+        const c = state.simResult.cohorts[cid];
+        if (!c) continue;
+        const col = COHORT_COLORS[cid];
+        const [mx, my] = c.mean_landing_xy;
+        const [mcx, mcy] = w2c(mx, my);
+        const [ax, ay] = c.aim_xy;
+        const [acx, acy] = w2c(ax, ay);
+
+        if (showAim && (cid === "tour_bomber" || cid === "tour_precision")) {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(tcx, tcy); ctx.lineTo(acx, acy); ctx.stroke();
+          ctx.restore();
+        }
+        if (showEll) {
+          const rxPx = 1.5 * c.sigma_long_yd * scale;
+          const ryPx = 1.5 * c.sigma_lat_yd * scale;
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(mcx, mcy, Math.max(3, rxPx), Math.max(3, ryPx), 0, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.globalAlpha = cid === "tour_bomber" || cid === "tour_precision" ? 0.19 : 0.08;
+          ctx.fill();
+          ctx.globalAlpha = cid === "tour_bomber" || cid === "tour_precision" ? 0.95 : 0.6;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = cid === "tour_bomber" || cid === "tour_precision" ? 2.2 : 1.4;
+          if (cid === "tour_precision") ctx.setLineDash([5, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.beginPath(); ctx.arc(mcx, mcy, 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill();
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    // 10. Tee Box Marker
+    const [tx, ty] = state.scene.tee_xy;
+    const [tcx, tcy] = w2c(tx, ty);
+    const isTeeSel = state.selected?.type === "tee" || state.hover?.type === "tee";
+    ctx.save();
+    ctx.beginPath(); ctx.arc(tcx, tcy, isTeeSel ? 8.5 : 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    ctx.strokeStyle = isTeeSel ? "#facc15" : "#0f172a"; ctx.lineWidth = isTeeSel ? 3 : 2; ctx.stroke();
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 9px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("T", tcx, tcy + 3);
+    ctx.restore();
+
+    // 11. Pin / Flagstick Marker
+    const [px, py] = state.scene.pin_xy;
+    const [pcx, pcy] = w2c(px, py);
+    const isPinSel = state.selected?.type === "pin" || state.hover?.type === "pin";
+    ctx.save();
+    ctx.strokeStyle = isPinSel ? "#facc15" : "#ffffff"; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(pcx, pcy); ctx.lineTo(pcx, pcy - 18); ctx.stroke();
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.moveTo(pcx, pcy - 18); ctx.lineTo(pcx + 12, pcy - 13); ctx.lineTo(pcx, pcy - 8); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(pcx, pcy, isPinSel ? 5 : 3.8, 0, Math.PI * 2);
+    ctx.fillStyle = "#111827"; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.restore();
+
+    // 12. Wind Compass Rose
+    drawWindCompass(w);
+
+    // Update top hole HUD
+    const yds = Math.hypot(px - tx, py - ty).toFixed(0);
+    document.getElementById("holeMetaHud").innerHTML =
+      `<strong>${state.scene.name}</strong> &nbsp;·&nbsp; Par ${state.scene.par} &nbsp;·&nbsp; <strong>${yds} yd</strong> &nbsp;·&nbsp; Hazards: ${state.scene.hazards.length}`;
+  }
+
+  // -------------------------------------------------------------------------
+  // Selected Element Inspector
+  // -------------------------------------------------------------------------
+  function renderInspector() {
+    const tag = document.getElementById("selTag");
+    const body = document.getElementById("inspectorBody");
+    if (!state.selected || !state.scene) {
+      tag.textContent = "None";
+      body.className = "inspector-empty";
+      body.innerHTML = "Click any bunker, water hazard, tee box, pin, or green on the canvas to inspect, resize, rotate, or delete it.";
+      return;
+    }
+    body.className = "";
+    if (state.selected.type === "tee") {
+      tag.textContent = "Tee Box";
+      body.innerHTML = `
+        <div class="ctrl-row"><div class="ctrl-label"><span>Tee Position (yd)</span><strong>(${state.scene.tee_xy[0].toFixed(1)}, ${state.scene.tee_xy[1].toFixed(1)})</strong></div></div>
+        <div style="display:flex;gap:5px;margin-top:4px;">
+          <button class="btn" id="btnTeeBack" style="flex:1;justify-content:center;">← Back +15y</button>
+          <button class="btn" id="btnTeeFwd" style="flex:1;justify-content:center;">Fwd -15y →</button>
+        </div>`;
+      document.getElementById("btnTeeBack").onclick = () => { pushHistory(); state.scene.tee_xy[0] -= 15; state.scene.x_bounds[0] = Math.min(state.scene.x_bounds[0], state.scene.tee_xy[0] - 18); renderCanvas(); renderInspector(); scheduleSim(); };
+      document.getElementById("btnTeeFwd").onclick = () => { pushHistory(); state.scene.tee_xy[0] += 15; renderCanvas(); renderInspector(); scheduleSim(); };
+      return;
+    }
+    if (state.selected.type === "pin") {
+      tag.textContent = "Pin Flag";
+      body.innerHTML = `<div class="ctrl-row"><div class="ctrl-label"><span>Pin Coordinates (yd)</span><strong>(${state.scene.pin_xy[0].toFixed(1)}, ${state.scene.pin_xy[1].toFixed(1)})</strong></div></div>
+        <div style="font-size:11px;color:var(--text-muted);">Drag the red flag anywhere on the green surface to test Sunday pin placements.</div>`;
+      return;
+    }
+    if (state.selected.type === "green") {
+      tag.textContent = "Green Complex";
+      body.innerHTML = `<div class="ctrl-row"><div class="ctrl-label"><span>Green Shift (dx, dy)</span><strong>(${(state.scene.green_dx||0).toFixed(1)}, ${(state.scene.green_dy||0).toFixed(1)}) yd</strong></div></div>
+        <div style="font-size:11px;color:var(--text-muted);">Drag the green to relocate the hole target (pin moves automatically with the green).</div>`;
+      return;
+    }
+    if (state.selected.type === "hazard") {
+      const haz = state.scene.hazards.find(z => z.id === state.selected.id);
+      if (!haz) { state.selected = null; renderInspector(); return; }
+      tag.textContent = HAZARD_STYLE[haz.kind]?.label || haz.kind;
+      const cxNow = (haz.cx + (haz.dx || 0)).toFixed(1);
+      const cyNow = (haz.cy + (haz.dy || 0)).toFixed(1);
+      body.innerHTML = `
+        <div class="ctrl-row"><div class="ctrl-label"><span>Center (yd)</span><strong>(${cxNow}, ${cyNow})</strong></div></div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Length Scale (X)</span><strong id="lblHSx">${(haz.scale_x||1).toFixed(2)}×</strong></div>
+          <input id="slHSx" type="range" min="0.4" max="2.2" step="0.05" value="${haz.scale_x||1}" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Width Scale (Y)</span><strong id="lblHSy">${(haz.scale_y||1).toFixed(2)}×</strong></div>
+          <input id="slHSy" type="range" min="0.4" max="2.2" step="0.05" value="${haz.scale_y||1}" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Rotation</span><strong id="lblHRot">${Math.round(haz.rot_deg||0)}°</strong></div>
+          <input id="slHRot" type="range" min="-90" max="90" step="5" value="${haz.rot_deg||0}" />
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button id="btnDupHaz" class="btn" style="flex:1;justify-content:center;">⧉ Duplicate</button>
+          <button id="btnDelHaz" class="btn btn-danger" style="flex:1;justify-content:center;">✕ Remove</button>
+        </div>`;
+      document.getElementById("slHSx").oninput = (e) => { haz.scale_x = parseFloat(e.target.value); document.getElementById("lblHSx").textContent = haz.scale_x.toFixed(2) + "×"; renderCanvas(); };
+      document.getElementById("slHSx").onchange = () => { pushHistory(); scheduleSim(); };
+      document.getElementById("slHSy").oninput = (e) => { haz.scale_y = parseFloat(e.target.value); document.getElementById("lblHSy").textContent = haz.scale_y.toFixed(2) + "×"; renderCanvas(); };
+      document.getElementById("slHSy").onchange = () => { pushHistory(); scheduleSim(); };
+      document.getElementById("slHRot").oninput = (e) => { haz.rot_deg = parseFloat(e.target.value); document.getElementById("lblHRot").textContent = Math.round(haz.rot_deg) + "°"; renderCanvas(); };
+      document.getElementById("slHRot").onchange = () => { pushHistory(); scheduleSim(); };
+      document.getElementById("btnDelHaz").onclick = () => deleteHazardById(haz.id);
+      document.getElementById("btnDupHaz").onclick = () => {
+        pushHistory();
+        const copy = JSON.parse(JSON.stringify(haz));
+        copy.id = `custom_${state.customCounter++}`;
+        copy.dx = (copy.dx || 0) + 12;
+        copy.dy = (copy.dy || 0) - 10;
+        state.scene.hazards.push(copy);
+        state.selected = { type: "hazard", id: copy.id };
+        renderCanvas(); renderInspector(); scheduleSim();
+      };
+    }
+  }
+
+  function deleteHazardById(id) {
+    pushHistory();
+    state.scene.hazards = state.scene.hazards.filter(z => z.id !== id);
+    if (state.selected?.id === id) state.selected = null;
+    renderCanvas(); renderInspector(); scheduleSim();
+  }
+
+  // -------------------------------------------------------------------------
+  // Canvas Mouse Interactions (Drag Tee / Pin / Green / Hazards, Add, Delete)
+  // -------------------------------------------------------------------------
+  function getCanvasWorldPos(evt) {
+    const rect = canvas.getBoundingClientRect();
+    return c2w(evt.clientX - rect.left, evt.clientY - rect.top);
+  }
+
+  canvas.addEventListener("mousedown", (evt) => {
+    if (!state.scene) return;
+    const [wx, wy] = getCanvasWorldPos(evt);
+    if (state.mode.startsWith("add_")) {
+      const kind = state.mode.replace("add_", "");
+      const defaults = {
+        fairway_bunker: { rx: 12.0, ry: 5.2 },
+        greenside_bunker: { rx: 9.0, ry: 4.5 },
+        water: { rx: 28.0, ry: 11.5 },
+        trees_ob: { rx: 22.0, ry: 12.0 },
+      }[kind];
+      pushHistory();
+      const newHaz = {
+        id: `custom_${state.customCounter++}`,
+        kind,
+        shape: "ellipse",
+        coords: null,
+        cx: Math.round(wx * 10) / 10,
+        cy: Math.round(wy * 10) / 10,
+        rx: defaults.rx,
+        ry: defaults.ry,
+        angle_deg: 0.0,
+        dx: 0.0, dy: 0.0, scale_x: 1.0, scale_y: 1.0, rot_deg: 0.0,
+      };
+      state.scene.hazards.push(newHaz);
+      state.selected = { type: "hazard", id: newHaz.id };
+      setMode("select");
+      renderCanvas(); renderInspector(); scheduleSim();
+      return;
+    }
+    const hit = hitTest(wx, wy);
+    if (state.mode === "delete") {
+      if (hit && hit.type === "hazard") deleteHazardById(hit.id);
+      return;
+    }
+    // Select / Drag mode
+    state.selected = hit;
+    renderInspector();
+    if (hit) {
+      pushHistory();
+      const dragObj = { hit, startWx: wx, startWy: wy, moved: false };
+      if (hit.type === "tee") dragObj.orig = [...state.scene.tee_xy];
+      else if (hit.type === "pin") dragObj.orig = [...state.scene.pin_xy];
+      else if (hit.type === "green") dragObj.orig = [state.scene.green_dx || 0, state.scene.green_dy || 0, ...state.scene.pin_xy];
+      else if (hit.type === "hazard") {
+        const h = state.scene.hazards.find(z => z.id === hit.id);
+        dragObj.orig = [h.dx || 0, h.dy || 0];
+      }
+      state.drag = dragObj;
+      canvas.classList.add("dragging");
+    }
+    renderCanvas();
+  });
+
+  window.addEventListener("mousemove", (evt) => {
+    if (!state.scene) return;
+    const rect = canvas.getBoundingClientRect();
+    const inside = evt.clientX >= rect.left && evt.clientX <= rect.right && evt.clientY >= rect.top && evt.clientY <= rect.bottom;
+    if (!inside && !state.drag) return;
+    const [wx, wy] = getCanvasWorldPos(evt);
+    document.getElementById("cursorHud").textContent = `Cursor: ${wx.toFixed(0)} yd downrange, ${wy >= 0 ? "+" : ""}${wy.toFixed(0)} yd (${wy >= 0 ? "L" : "R"})`;
+
+    if (state.drag) {
+      const dx = wx - state.drag.startWx;
+      const dy = wy - state.drag.startWy;
+      if (Math.hypot(dx, dy) > 0.3) state.drag.moved = true;
+      const hit = state.drag.hit;
+      if (hit.type === "tee") {
+        state.scene.tee_xy = [Math.round((state.drag.orig[0] + dx) * 10) / 10, Math.round((state.drag.orig[1] + dy) * 10) / 10];
+      } else if (hit.type === "pin") {
+        state.scene.pin_xy = [Math.round((state.drag.orig[0] + dx) * 10) / 10, Math.round((state.drag.orig[1] + dy) * 10) / 10];
+      } else if (hit.type === "green") {
+        state.scene.green_dx = Math.round((state.drag.orig[0] + dx) * 10) / 10;
+        state.scene.green_dy = Math.round((state.drag.orig[1] + dy) * 10) / 10;
+        state.scene.pin_xy = [Math.round((state.drag.orig[2] + dx) * 10) / 10, Math.round((state.drag.orig[3] + dy) * 10) / 10];
+      } else if (hit.type === "hazard") {
+        const h = state.scene.hazards.find(z => z.id === hit.id);
+        if (h) {
+          h.dx = Math.round((state.drag.orig[0] + dx) * 10) / 10;
+          h.dy = Math.round((state.drag.orig[1] + dy) * 10) / 10;
+        }
+      }
+      renderCanvas();
+      renderInspector();
+      return;
+    }
+    const hov = hitTest(wx, wy);
+    if (JSON.stringify(hov) !== JSON.stringify(state.hover)) {
+      state.hover = hov;
+      renderCanvas();
+    }
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!state.drag) return;
+    const moved = state.drag.moved;
+    state.drag = null;
+    canvas.classList.remove("dragging");
+    if (moved) scheduleSim();
+    else {
+      // Drop redundant no-op history push if user just clicked without dragging
+      if (state.history.length > 1) { state.history.pop(); state.historyIdx--; updateUndoRedoButtons(); }
+    }
+  });
+
+  window.addEventListener("keydown", (evt) => {
+    if ((evt.key === "Delete" || evt.key === "Backspace") && state.selected?.type === "hazard") {
+      if (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+        evt.preventDefault();
+        deleteHazardById(state.selected.id);
+      }
+    }
+  });
+
+  function setMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll("#toolGrid .tool-btn").forEach(btn => {
+      btn.classList.remove("active", "active-del");
+      if (btn.dataset.mode === mode) {
+        btn.classList.add(mode === "delete" ? "active-del" : "active");
+      }
+    });
+    canvas.classList.remove("mode-add", "mode-delete");
+    if (mode.startsWith("add_")) canvas.classList.add("mode-add");
+    else if (mode === "delete") canvas.classList.add("mode-delete");
+  }
+
+  // -------------------------------------------------------------------------
+  // Backend API Calls & Dashboard Updates
+  // -------------------------------------------------------------------------
+  function scheduleSim(force = false, fastMode = true) {
+    if (!force && !document.getElementById("chkAutoSim").checked) return;
+    clearTimeout(state.simTimer);
+    state.simTimer = setTimeout(() => runSimulation(fastMode), force ? 10 : 220);
+  }
+
+  async function runSimulation(fastMode = true, setAsBaseline = false) {
+    if (!state.scene) return;
+    const pill = document.getElementById("statusPill");
+    pill.textContent = fastMode ? "Solving Bellman DP..." : "Running 1.5k MC...";
+    pill.classList.add("busy");
+    try {
+      const resp = await fetch("/api/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          scene: state.scene,
+          conditions: state.conditions,
+          fast_mode: fastMode,
+          heatmap_cohort: document.getElementById("heatmapCohortSelect").value,
+        }),
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      state.simResult = data;
+      // Sync clamped pin from server if needed
+      if (data.hole_summary?.pin_xy) state.scene.pin_xy = data.hole_summary.pin_xy;
+      if (setAsBaseline || !state.baselineResult) {
+        state.baselineResult = JSON.parse(JSON.stringify(data));
+        document.getElementById("baseStatus").textContent = setAsBaseline === "custom" ? "Baseline = Custom" : "Baseline = Preset";
+      }
+      pill.textContent = `Solved ${Math.round(data.solve_ms)} ms (${fastMode ? "DP" : "1.5k MC"})`;
+      pill.classList.remove("busy");
+      updateAnalyticsPanel();
+      renderCanvas();
+    } catch (err) {
+      pill.textContent = `Error: ${err.message}`;
+      pill.classList.remove("busy");
+    }
+  }
+
+  function fmtDelta(val, invertGood = false) {
+    const sign = val >= 0 ? "+" : "";
+    let cls = "delta-neutral";
+    if (Math.abs(val) >= 0.004) {
+      const good = invertGood ? val < 0 : val > 0;
+      cls = good ? "delta-good" : "delta-bad";
+    }
+    return { text: `Δ ${sign}${val.toFixed(3)} vs base`, cls };
+  }
+
+  function updateAnalyticsPanel() {
+    const res = state.simResult;
+    const base = state.baselineResult || res;
+    if (!res) return;
+
+    const k = res.kpis, bk = base.kpis;
+    document.getElementById("kpiField").textContent = k.field_mean_strokes.toFixed(3);
+    const df = fmtDelta(k.field_mean_strokes - bk.field_mean_strokes, false);
+    const elDf = document.getElementById("kpiFieldDelta");
+    elDf.textContent = df.text; elDf.className = "kpi-delta " + df.cls;
+
+    const edgeStr = (k.bomber_edge_strokes >= 0 ? "+" : "") + k.bomber_edge_strokes.toFixed(3);
+    document.getElementById("kpiEdge").textContent = edgeStr;
+    const de = fmtDelta(k.bomber_edge_strokes - bk.bomber_edge_strokes, true);
+    const elDe = document.getElementById("kpiEdgeDelta");
+    elDe.textContent = de.text; elDe.className = "kpi-delta " + de.cls;
+
+    document.getElementById("kpiSep").textContent = k.skill_separation_strokes.toFixed(3);
+    const ds = fmtDelta(k.skill_separation_strokes - bk.skill_separation_strokes, false);
+    const elDs = document.getElementById("kpiSepDelta");
+    elDs.textContent = ds.text; elDs.className = "kpi-delta " + ds.cls;
+
+    const hs = res.hole_summary;
+    document.getElementById("kpiGeom").textContent = hs.par >= 4 ? `${hs.min_landing_fw_width_yd.toFixed(1)} yd` : `Par 3`;
+    document.getElementById("kpiGeomSub").textContent = `FW Bnk:${hs.n_fw_bunkers} · GS:${hs.n_gs_bunkers} · Wat:${hs.n_water_hazards}`;
+
+    // Warning banner
+    const wb = document.getElementById("warningBanner");
+    if (hs.warnings && hs.warnings.length > 0) {
+      wb.style.display = "block";
+      wb.textContent = "⚠ " + hs.warnings.join(" | ");
+    } else {
+      wb.style.display = "none";
+    }
+
+    document.getElementById("modeBadge").textContent = res.fast_mode ? "Exact Bellman DP" : "Full 1,500 MC";
+
+    // Cohort table
+    const tbody = document.getElementById("cohortTbody");
+    tbody.innerHTML = "";
+    const order = ["tour_balanced_elite", "tour_bomber", "tour_precision", "scratch_amateur"];
+    for (const cid of order) {
+      const c = res.cohorts[cid];
+      const bc = base.cohorts[cid] || c;
+      const dEv = c.bellman_ev - bc.bellman_ev;
+      const dCls = Math.abs(dEv) < 0.004 ? "delta-neutral" : (dEv > 0 ? "delta-bad" : "delta-good");
+      const hazPct = Math.round(100 * (c.bunker_pct + c.water_pct + c.ob_pct));
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="dot" style="background:${COHORT_COLORS[cid]};margin-right:5px;"></span><strong>${COHORT_SHORT[cid]}</strong></td>
+        <td><span class="club-tag">${c.tee_club}</span></td>
+        <td class="num"><strong>${c.bellman_ev.toFixed(3)}</strong></td>
+        <td class="num ${dCls}">${dEv >= 0 ? "+" : ""}${dEv.toFixed(3)}</td>
+        <td class="num">${hs.par >= 4 ? Math.round(100 * c.fw_pct) + "%" : Math.round(100 * c.gir_pct) + "%G"}</td>
+        <td class="num">${hazPct}%</td>
+        <td class="num">+${c.adaptation_gain.toFixed(2)}</td>`;
+      tbody.appendChild(tr);
+    }
+  }
+
+  async function runQuickSweep() {
+    if (!state.scene) return;
+    const btn = document.getElementById("btnQuickSweep");
+    btn.disabled = true; btn.textContent = "⏳ Running 5-Edit Sweep...";
+    try {
+      const resp = await fetch("/api/quick_sweep", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scene: state.scene, conditions: state.conditions, fast_mode: true }),
+      });
+      const data = await resp.json();
+      const card = document.getElementById("sweepCard");
+      card.style.display = "block";
+      document.getElementById("sweepTime").textContent = `${(data.solve_ms / 1000).toFixed(1)}s`;
+      const body = document.getElementById("sweepBody");
+      body.innerHTML = `<div style="font-size:10.5px;color:var(--text-muted);margin-bottom:6px;">Showing Δ Bomber Edge (green = fairer) &amp; Tour Field E[Str]:</div>`;
+      const edits = data.edits.slice(1);
+      const maxAbs = Math.max(0.05, ...edits.map(e => Math.abs(e.delta_bomber_edge)));
+      for (const e of edits) {
+        const pct = Math.min(48, (Math.abs(e.delta_bomber_edge) / maxAbs) * 48);
+        const left = e.delta_bomber_edge < 0 ? (50 - pct) : 50;
+        const col = e.delta_bomber_edge <= 0 ? "#10b981" : "#ef4444";
+        const row = document.createElement("div");
+        row.className = "sweep-row";
+        row.innerHTML = `
+          <span title="${e.bomber_club} / ${e.precision_club}">${e.label}</span>
+          <div class="sweep-bar-bg">
+            <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:#475569;"></div>
+            <div class="sweep-bar-fill" style="left:${left}%;width:${pct}%;background:${col};"></div>
+          </div>
+          <span class="num" style="color:${col};font-weight:700;">${e.delta_bomber_edge >= 0 ? "+" : ""}${e.delta_bomber_edge.toFixed(3)}</span>`;
+        body.appendChild(row);
+      }
+    } finally {
+      btn.disabled = false; btn.textContent = "⚡ Run 4-Lever Quick Sweep";
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Preset Loader & Wire UI Controls
+  // -------------------------------------------------------------------------
+  async function loadPreset(presetId) {
+    state.presetId = presetId;
+    const resp = await fetch(`/api/preset/${presetId}`);
+    const data = await resp.json();
+    state.scene = data.scene;
+    state.initialSceneJson = JSON.stringify(data.scene);
+    state.history = [state.initialSceneJson];
+    state.historyIdx = 0;
+    state.selected = null;
+    state.baselineResult = null;
+    // Reset conditions to calm tour-standard baseline when switching presets
+    state.conditions = { wind_speed_mph: 0, wind_from_deg: 90, firmness: "tour_medium", rough_severity: 1.0, altitude_ft: 0.0 };
+    document.getElementById("slPinch").value = "1.00";
+    document.getElementById("lblPinch").textContent = "1.00×";
+    document.getElementById("slWindSpd").value = "0";
+    document.getElementById("lblWindSpd").textContent = "0 mph";
+    document.getElementById("slWindDeg").value = "90";
+    document.getElementById("lblWindDeg").textContent = "90° (L→R)";
+    document.getElementById("slRough").value = "1.00";
+    document.getElementById("lblRough").textContent = "1.00×";
+    document.getElementById("lblFirm").textContent = "Tour Med";
+    document.querySelectorAll("#windPresets .chip").forEach(x => x.classList.toggle("active", x.dataset.spd === "0"));
+    document.querySelectorAll("#firmChips .chip").forEach(x => x.classList.toggle("active", x.dataset.firm === "tour_medium"));
+    document.getElementById("sweepCard").style.display = "none";
+    updateUndoRedoButtons();
+    renderInspector();
+    renderCanvas();
+    await runSimulation(true, "preset");
+  }
+
+  async function init() {
+    const resp = await fetch("/api/presets");
+    const data = await resp.json();
+    const sel = document.getElementById("presetSelect");
+    for (const p of data.presets) {
+      const opt = document.createElement("option");
+      opt.value = p.hole_id;
+      opt.textContent = `${p.name} (Par ${p.par}, ${Math.round(p.yardage)} yd)`;
+      sel.appendChild(opt);
+    }
+    sel.onchange = () => loadPreset(sel.value);
+
+    // Default to real Bethpage Black #18 (iconic interactive bunker playground!)
+    const defaultId = data.presets.find(p => p.hole_id === "bethpage_black_18")?.hole_id || data.presets[0].hole_id;
+    sel.value = defaultId;
+
+    document.querySelectorAll("#toolGrid .tool-btn").forEach(btn => {
+      btn.onclick = () => setMode(btn.dataset.mode);
+    });
+    document.getElementById("btnUndo").onclick = () => {
+      if (state.historyIdx > 0) {
+        state.historyIdx--;
+        state.scene = JSON.parse(state.history[state.historyIdx]);
+        state.selected = null; updateUndoRedoButtons(); renderInspector(); renderCanvas(); scheduleSim();
+      }
+    };
+    document.getElementById("btnRedo").onclick = () => {
+      if (state.historyIdx < state.history.length - 1) {
+        state.historyIdx++;
+        state.scene = JSON.parse(state.history[state.historyIdx]);
+        state.selected = null; updateUndoRedoButtons(); renderInspector(); renderCanvas(); scheduleSim();
+      }
+    };
+    document.getElementById("btnReset").onclick = () => loadPreset(state.presetId);
+    document.getElementById("btnSnapshot").onclick = () => {
+      if (state.simResult) {
+        state.baselineResult = JSON.parse(JSON.stringify(state.simResult));
+        document.getElementById("baseStatus").textContent = "Baseline = Custom";
+        updateAnalyticsPanel();
+      }
+    };
+    document.getElementById("btnExport").onclick = () => {
+      const blob = new Blob([JSON.stringify({ scene: state.scene, conditions: state.conditions, simulation: state.simResult }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${state.scene.hole_id}_edited.json`;
+      a.click();
+    };
+
+    // Sliders & condition chips
+    document.getElementById("slPinch").oninput = (e) => {
+      state.scene.pinch_factor = parseFloat(e.target.value);
+      document.getElementById("lblPinch").textContent = state.scene.pinch_factor.toFixed(2) + "×";
+    };
+    document.getElementById("slPinch").onchange = () => { pushHistory(); scheduleSim(); };
+
+    function syncWindUI() {
+      document.getElementById("slWindSpd").value = state.conditions.wind_speed_mph;
+      document.getElementById("lblWindSpd").textContent = `${state.conditions.wind_speed_mph} mph`;
+      document.getElementById("slWindDeg").value = state.conditions.wind_from_deg;
+      const d = state.conditions.wind_from_deg;
+      const dir = d === 0 || d === 360 ? "Head" : d === 90 ? "L→R" : d === 180 ? "Tail" : d === 270 ? "R→L" : `${d}°`;
+      document.getElementById("lblWindDeg").textContent = `${d}° (${dir})`;
+      renderCanvas();
+    }
+    document.getElementById("slWindSpd").oninput = (e) => { state.conditions.wind_speed_mph = parseFloat(e.target.value); syncWindUI(); };
+    document.getElementById("slWindSpd").onchange = () => scheduleSim();
+    document.getElementById("slWindDeg").oninput = (e) => { state.conditions.wind_from_deg = parseFloat(e.target.value); syncWindUI(); };
+    document.getElementById("slWindDeg").onchange = () => scheduleSim();
+
+    document.querySelectorAll("#windPresets .chip").forEach(ch => {
+      ch.onclick = () => {
+        document.querySelectorAll("#windPresets .chip").forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        state.conditions.wind_speed_mph = parseFloat(ch.dataset.spd);
+        state.conditions.wind_from_deg = parseFloat(ch.dataset.deg);
+        syncWindUI(); scheduleSim();
+      };
+    });
+    document.querySelectorAll("#firmChips .chip").forEach(ch => {
+      ch.onclick = () => {
+        document.querySelectorAll("#firmChips .chip").forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        state.conditions.firmness = ch.dataset.firm;
+        document.getElementById("lblFirm").textContent = ch.textContent;
+        scheduleSim();
+      };
+    });
+    document.getElementById("slRough").oninput = (e) => {
+      state.conditions.rough_severity = parseFloat(e.target.value);
+      document.getElementById("lblRough").textContent = state.conditions.rough_severity.toFixed(2) + "×";
+    };
+    document.getElementById("slRough").onchange = () => scheduleSim();
+
+    ["chkHeatmap", "chkEllipses", "chkAim", "chkGrid"].forEach(id => {
+      document.getElementById(id).onchange = () => renderCanvas();
+    });
+    document.getElementById("heatmapCohortSelect").onchange = () => scheduleSim(true, true);
+    document.getElementById("btnSimFast").onclick = () => runSimulation(true, false);
+    document.getElementById("btnSimFull").onclick = () => runSimulation(false, false);
+    document.getElementById("btnQuickSweep").onclick = runQuickSweep;
+    window.addEventListener("resize", renderCanvas);
+
+    await loadPreset(defaultId);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

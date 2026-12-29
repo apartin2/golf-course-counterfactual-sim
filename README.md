@@ -12,7 +12,7 @@ Move a fairway bunker, pinch a landing zone at `300 yd`, add a water hazard, or 
 
 * **Part 1 (Done):** *3-Year PGA Tour Cohorts, 3D Aerodynamic Shot Dispersion & Bellman DP Optimal Strategy* — Live ESPN 3-season (`2024–2026`) PGA Tour archetype clustering, 3D RK4 drag+Magnus+wind ball-flight lookup, `Shapely` 2D polygons + `1-yard` rasterized canonical Par 3/4/5 templates, Bellman backward-induction value maps `V*(x, y)`, and Par 3/4/5 calibration + hazard/wind counterfactual proof.
 * **Part 2 (Done):** *Real OpenStreetMap Tournament Holes & Multi-Objective Pareto Hazard Optimizer* — Live Overpass API importer projecting real PGA Tour holes (`TPC Sawgrass Stadium #17/#10/#16` & `Bethpage Black #18`, bundled offline for CI), interpretable 8-edit **Architect Edit Sweep**, and constrained **NSGA-II** multi-objective Pareto layout optimization balancing bomber neutrality, skill separation, and championship difficulty under non-overlap and playability constraints.
-* **Part 3 (Next):** *Interactive Architect Studio (`FastAPI` + HTML5 Canvas)* — Drag-and-drop bunkers, pins, and tees with live Bellman expected-strokes heatmaps, dispersion ellipses, wind/firmness sliders, and instant cohort counterfactual deltas.
+* **Part 3 (Done):** *Interactive Architect Studio (`FastAPI` + HTML5 Canvas)* — Zero-build local web studio (`course-studio` / `uvicorn course_sim.studio_api:app`) for adding, moving, resizing, rotating, and deleting bunkers, water hazards, trees, tee boxes, pins, and entire green complexes on real OSM PGA Tour holes or canonical templates with live Bellman `V*(x,y)` heatmaps, dispersion ellipses, wind/firmness sliders, baseline counterfactual deltas, and a 4-lever quick sweep.
 
 ---
 
@@ -103,19 +103,38 @@ Searching 7 continuous architectural controls (two strategic fairway bunkers' `(
 
 ---
 
-## Reproducing Locally
+## Part 3: Interactive Golf Course Architect Studio (`FastAPI` + HTML5 Canvas)
+
+Part 3 wraps the entire Part 1–2 Bellman DP and OpenStreetMap engine in a zero-build, offline-capable **Interactive Architect Studio** (`src/course_sim/studio_api.py` + `src/course_sim/studio/index.html`):
+
+* **Direct Canvas Manipulation (60 FPS vector editing):**
+  * **Add Hazards:** Click `+ FW Bunker`, `+ GS Bunker`, `+ Water`, or `+ Trees / OB` and drop hazards anywhere on the hole.
+  * **Move, Resize, Rotate, Duplicate, Delete:** Drag **any existing OSM or custom hazard**, the **Tee Box**, the **Pin Flagstick**, or the **entire Green Complex** directly on the canvas; adjust length/width scale & rotation in the live Inspector; press `Del` or use `✕ Delete Hazard` to remove any hazard; full **Undo / Redo** stack and **Export JSON**.
+* **Live Counterfactual Intelligence:**
+  * Toggle translucent **Bellman DP `V*(x, y)` expected-strokes heatmaps**, **1.5σ dispersion ellipses**, **optimal aim lines**, and a **wind compass** (`0–25 mph`, head/tail/crosswind presets, turf firmness, rough severity, and landing-zone fairway pinch).
+  * Lock any hole state with **Set Baseline** to watch live `Δ vs base` KPI cards (`Tour Field E[Strokes]`, `Bomber Edge`, `Skill Separation`, `Min Fairway Width`) and per-cohort club/strategy shifts update in `~1.4–5.9s`, or trigger a **1,500-round Monte Carlo** check or **4-Lever Quick Counterfactual Sweep**.
+
+![Architect Studio Live Edit on Bethpage Black #18 with Bellman Heatmap and 4-Lever Sweep](figures/07_architect_studio_bethpage_live_edit.png)
+
+![Architect Studio on TPC Sawgrass #17 Island Green in 15 mph Crosswind](figures/08_architect_studio_sawgrass17_crosswind.png)
+
+---
+
+## Reproducing & Launching the Studio Locally
 
 ```bash
-# 1. Create environment and install package + dev tools
+# 1. Create environment and install package + dev + UI studio dependencies
 uv venv .venv --python 3.12
-uv pip install -e ".[dev]"
+uv pip install -e ".[dev,ui]"
 
-# 2. Run all 8 offline unit & integration tests (Part 1 + Part 2)
+# 2. Launch the interactive Golf Course Architect Studio (http://127.0.0.1:8765)
+course-studio
+# or: uvicorn course_sim.studio_api:app --host 127.0.0.1 --port 8765
+
+# 3. Run all 11 offline unit & integration tests (Part 1 + Part 2 + Part 3 FastAPI Studio)
 pytest -v
 
-# 3. Run Part 1 benchmark (fetches/caches 2024-2026 ESPN PGA stats and regenerates Figures 01-03)
+# 4. Run Part 1 & Part 2 offline/cached benchmarks (regenerates Figures 01-06)
 python scripts/run_part1_calibration_benchmark.py
-
-# 4. Run Part 2 benchmark (4 real OSM holes, 8-edit Bethpage sweep, NSGA-II Pareto optimizer -> Figures 04-06)
 python scripts/run_part2_osm_and_pareto_benchmark.py
 ```
