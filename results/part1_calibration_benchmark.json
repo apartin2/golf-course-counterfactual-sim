@@ -1,0 +1,2194 @@
+{
+  "total_runtime_seconds": 77.74,
+  "pga_3yr_dataset": {
+    "seasons": [
+      2024,
+      2025,
+      2026
+    ],
+    "unique_qualified_players": 260,
+    "min_rounds_total": 45
+  },
+  "cohorts": [
+    {
+      "cohort_id": "tour_bomber",
+      "display_name": "TOUR Bomber",
+      "tier": "tour",
+      "n_players": 94,
+      "example_players": [
+        "Harry Hall",
+        "Ben Griffin",
+        "Xander Schauffele",
+        "Keith Mitchell"
+      ],
+      "yards_per_drive": 308.46,
+      "fw_pct": 0.5915,
+      "gir_pct": 0.6754,
+      "putts_per_gir": 1.751,
+      "sand_save_pct": 0.5538,
+      "scoring_avg": 69.9,
+      "birdies_per_round": 3.98,
+      "driver_ball_speed_mph": 175.62,
+      "driver_launch_deg": 10.96,
+      "driver_spin_rpm": 2473.5,
+      "driver_spin_axis_deg": 6.5,
+      "tee_lat_disp_deg": 3.479,
+      "tee_long_disp_pct": 0.0332,
+      "approach_disp_scale": 0.978,
+      "short_game_mult": 0.988,
+      "putting_mult": 0.995
+    },
+    {
+      "cohort_id": "tour_precision",
+      "display_name": "TOUR Precision",
+      "tier": "tour",
+      "n_players": 85,
+      "example_players": [
+        "Collin Morikawa",
+        "Russell Henley",
+        "Si Woo Kim",
+        "Tommy Fleetwood"
+      ],
+      "yards_per_drive": 295.16,
+      "fw_pct": 0.6589,
+      "gir_pct": 0.6763,
+      "putts_per_gir": 1.759,
+      "sand_save_pct": 0.5546,
+      "scoring_avg": 70.05,
+      "birdies_per_round": 3.83,
+      "driver_ball_speed_mph": 169.24,
+      "driver_launch_deg": 10.56,
+      "driver_spin_rpm": 2659.7,
+      "driver_spin_axis_deg": 2.0,
+      "tee_lat_disp_deg": 3.157,
+      "tee_long_disp_pct": 0.0331,
+      "approach_disp_scale": 0.976,
+      "short_game_mult": 0.988,
+      "putting_mult": 1.0
+    },
+    {
+      "cohort_id": "tour_balanced_elite",
+      "display_name": "TOUR Balanced Elite",
+      "tier": "tour",
+      "n_players": 32,
+      "example_players": [
+        "Ben James",
+        "Scottie Scheffler",
+        "Blades Brown",
+        "Jordan Smith"
+      ],
+      "yards_per_drive": 309.11,
+      "fw_pct": 0.6467,
+      "gir_pct": 0.7065,
+      "putts_per_gir": 1.758,
+      "sand_save_pct": 0.4654,
+      "scoring_avg": 69.5,
+      "birdies_per_round": 4.09,
+      "driver_ball_speed_mph": 175.93,
+      "driver_launch_deg": 10.98,
+      "driver_spin_rpm": 2464.5,
+      "driver_spin_axis_deg": 4.0,
+      "tee_lat_disp_deg": 3.092,
+      "tee_long_disp_pct": 0.0307,
+      "approach_disp_scale": 0.911,
+      "short_game_mult": 1.019,
+      "putting_mult": 0.999
+    },
+    {
+      "cohort_id": "tour_scrambler",
+      "display_name": "TOUR Short-Game / Grinder",
+      "tier": "tour",
+      "n_players": 49,
+      "example_players": [
+        "Taylor Montgomery",
+        "S.H. Kim",
+        "Thomas Detry",
+        "Parker Coody"
+      ],
+      "yards_per_drive": 302.82,
+      "fw_pct": 0.5726,
+      "gir_pct": 0.6403,
+      "putts_per_gir": 1.773,
+      "sand_save_pct": 0.5379,
+      "scoring_avg": 71.03,
+      "birdies_per_round": 3.61,
+      "driver_ball_speed_mph": 172.91,
+      "driver_launch_deg": 10.79,
+      "driver_spin_rpm": 2552.6,
+      "driver_spin_axis_deg": 3.0,
+      "tee_lat_disp_deg": 3.69,
+      "tee_long_disp_pct": 0.036,
+      "approach_disp_scale": 1.053,
+      "short_game_mult": 0.994,
+      "putting_mult": 1.007
+    },
+    {
+      "cohort_id": "tour_field_avg",
+      "display_name": "TOUR Field Avg (3-Yr)",
+      "tier": "tour",
+      "n_players": 260,
+      "example_players": [
+        "3-Yr Qualified Field Mean"
+      ],
+      "yards_per_drive": 303.13,
+      "fw_pct": 0.6168,
+      "gir_pct": 0.6729,
+      "putts_per_gir": 1.759,
+      "sand_save_pct": 0.5402,
+      "scoring_avg": 70.11,
+      "birdies_per_round": 3.87,
+      "driver_ball_speed_mph": 173.06,
+      "driver_launch_deg": 10.8,
+      "driver_spin_rpm": 2548.2,
+      "driver_spin_axis_deg": 4.0,
+      "tee_lat_disp_deg": 3.356,
+      "tee_long_disp_pct": 0.0334,
+      "approach_disp_scale": 0.983,
+      "short_game_mult": 0.993,
+      "putting_mult": 0.999
+    },
+    {
+      "cohort_id": "scratch_amateur",
+      "display_name": "Scratch Amateur (0 Hdcp)",
+      "tier": "amateur",
+      "n_players": 1,
+      "example_players": [
+        "USGA 0-Handicap Benchmark"
+      ],
+      "yards_per_drive": 265.0,
+      "fw_pct": 0.555,
+      "gir_pct": 0.56,
+      "putts_per_gir": 1.84,
+      "sand_save_pct": 0.42,
+      "scoring_avg": 73.8,
+      "birdies_per_round": 2.55,
+      "driver_ball_speed_mph": 154.76,
+      "driver_launch_deg": 9.66,
+      "driver_spin_rpm": 3082.0,
+      "driver_spin_axis_deg": 5.0,
+      "tee_lat_disp_deg": 4.379,
+      "tee_long_disp_pct": 0.0424,
+      "approach_disp_scale": 1.226,
+      "short_game_mult": 1.035,
+      "putting_mult": 1.044
+    }
+  ],
+  "tour_par_reference_baselines": {
+    "3": {
+      "scoring_avg": 3.06,
+      "gir_pct": 0.57,
+      "birdie_pct": 0.135,
+      "bogey_plus_pct": 0.185
+    },
+    "4": {
+      "scoring_avg": 4.04,
+      "fw_pct": 0.618,
+      "gir_pct": 0.665,
+      "birdie_pct": 0.175,
+      "bogey_plus_pct": 0.195
+    },
+    "5": {
+      "scoring_avg": 4.64,
+      "fw_pct": 0.618,
+      "gir_pct": 0.785,
+      "birdie_pct": 0.435,
+      "bogey_plus_pct": 0.085
+    }
+  },
+  "par_calibration_results": {
+    "par3": {
+      "tour_bomber": {
+        "hole_id": "canonical_par3_188",
+        "par": 3,
+        "cohort_id": "tour_bomber",
+        "cohort_name": "TOUR Bomber",
+        "bellman_expected_strokes": 2.9896,
+        "static_expected_strokes": 3.1148,
+        "adaptation_value_strokes": 0.1252,
+        "mc_expected_strokes": 3.084,
+        "score_std": 0.7051,
+        "score_to_par": 0.084,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1767,
+        "par_pct": 0.5953,
+        "bogey_pct": 0.196,
+        "double_plus_pct": 0.032,
+        "fw_pct": 0.0,
+        "gir_pct": 0.6497,
+        "bunker_pct": 0.11,
+        "water_pct": 0.0323,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "7i",
+          "aim_xy": [
+            191.0,
+            5.0
+          ],
+          "expected_strokes": 2.9896,
+          "mean_landing_xy": [
+            191.3,
+            -1.5
+          ],
+          "sigma_long_yd": 7.99,
+          "sigma_lat_yd": 8.79,
+          "fairway_prob": 0.006,
+          "green_prob": 0.6891,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.1148,
+          "mean_landing_xy": [
+            190.1,
+            -8.3
+          ],
+          "sigma_long_yd": 7.3,
+          "sigma_lat_yd": 8.03,
+          "fairway_prob": 0.0085,
+          "green_prob": 0.62,
+          "bunker_prob": 0.1184,
+          "water_prob": 0.0026,
+          "ob_prob": 0.0
+        }
+      },
+      "tour_precision": {
+        "hole_id": "canonical_par3_188",
+        "par": 3,
+        "cohort_id": "tour_precision",
+        "cohort_name": "TOUR Precision",
+        "bellman_expected_strokes": 3.038,
+        "static_expected_strokes": 3.0628,
+        "adaptation_value_strokes": 0.0248,
+        "mc_expected_strokes": 3.0857,
+        "score_std": 0.7046,
+        "score_to_par": 0.0857,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.176,
+        "par_pct": 0.5947,
+        "bogey_pct": 0.1977,
+        "double_plus_pct": 0.0317,
+        "fw_pct": 0.0,
+        "gir_pct": 0.651,
+        "bunker_pct": 0.116,
+        "water_pct": 0.0317,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "7i",
+          "aim_xy": [
+            191.0,
+            0.0
+          ],
+          "expected_strokes": 3.038,
+          "mean_landing_xy": [
+            191.2,
+            -1.9
+          ],
+          "sigma_long_yd": 7.67,
+          "sigma_lat_yd": 8.44,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5706,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "7i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.0628,
+          "mean_landing_xy": [
+            190.2,
+            -4.9
+          ],
+          "sigma_long_yd": 7.67,
+          "sigma_lat_yd": 8.44,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5706,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        }
+      },
+      "tour_balanced_elite": {
+        "hole_id": "canonical_par3_188",
+        "par": 3,
+        "cohort_id": "tour_balanced_elite",
+        "cohort_name": "TOUR Balanced Elite",
+        "bellman_expected_strokes": 2.9584,
+        "static_expected_strokes": 3.0669,
+        "adaptation_value_strokes": 0.1085,
+        "mc_expected_strokes": 3.0387,
+        "score_std": 0.6748,
+        "score_to_par": 0.0387,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1863,
+        "par_pct": 0.6103,
+        "bogey_pct": 0.1827,
+        "double_plus_pct": 0.0207,
+        "fw_pct": 0.0,
+        "gir_pct": 0.6673,
+        "bunker_pct": 0.1163,
+        "water_pct": 0.0157,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            191.0,
+            0.0
+          ],
+          "expected_strokes": 2.9584,
+          "mean_landing_xy": [
+            191.1,
+            -3.3
+          ],
+          "sigma_long_yd": 6.81,
+          "sigma_lat_yd": 7.49,
+          "fairway_prob": 0.006,
+          "green_prob": 0.6891,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.0669,
+          "mean_landing_xy": [
+            190.1,
+            -6.3
+          ],
+          "sigma_long_yd": 6.81,
+          "sigma_lat_yd": 7.49,
+          "fairway_prob": 0.006,
+          "green_prob": 0.62,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        }
+      },
+      "tour_scrambler": {
+        "hole_id": "canonical_par3_188",
+        "par": 3,
+        "cohort_id": "tour_scrambler",
+        "cohort_name": "TOUR Short-Game / Grinder",
+        "bellman_expected_strokes": 3.0897,
+        "static_expected_strokes": 3.0897,
+        "adaptation_value_strokes": 0.0,
+        "mc_expected_strokes": 3.153,
+        "score_std": 0.7046,
+        "score_to_par": 0.153,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.151,
+        "par_pct": 0.5767,
+        "bogey_pct": 0.2413,
+        "double_plus_pct": 0.031,
+        "fw_pct": 0.0,
+        "gir_pct": 0.5523,
+        "bunker_pct": 0.1547,
+        "water_pct": 0.023,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.0897,
+          "mean_landing_xy": [
+            190.1,
+            -5.4
+          ],
+          "sigma_long_yd": 7.73,
+          "sigma_lat_yd": 8.5,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5706,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.0897,
+          "mean_landing_xy": [
+            190.1,
+            -5.4
+          ],
+          "sigma_long_yd": 7.73,
+          "sigma_lat_yd": 8.5,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5706,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        }
+      },
+      "tour_field_avg": {
+        "hole_id": "canonical_par3_188",
+        "par": 3,
+        "cohort_id": "tour_field_avg",
+        "cohort_name": "TOUR Field Avg (3-Yr)",
+        "bellman_expected_strokes": 3.0165,
+        "static_expected_strokes": 3.1038,
+        "adaptation_value_strokes": 0.0873,
+        "mc_expected_strokes": 3.0853,
+        "score_std": 0.6944,
+        "score_to_par": 0.0853,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.172,
+        "par_pct": 0.6003,
+        "bogey_pct": 0.1983,
+        "double_plus_pct": 0.0293,
+        "fw_pct": 0.0,
+        "gir_pct": 0.6273,
+        "bunker_pct": 0.124,
+        "water_pct": 0.0233,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            191.0,
+            0.0
+          ],
+          "expected_strokes": 3.0165,
+          "mean_landing_xy": [
+            191.2,
+            -3.2
+          ],
+          "sigma_long_yd": 7.22,
+          "sigma_lat_yd": 7.94,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5706,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "8i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.1038,
+          "mean_landing_xy": [
+            190.1,
+            -6.2
+          ],
+          "sigma_long_yd": 7.22,
+          "sigma_lat_yd": 7.94,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5706,
+          "bunker_prob": 0.2171,
+          "water_prob": 0.0051,
+          "ob_prob": 0.0
+        }
+      },
+      "scratch_amateur": {
+        "hole_id": "canonical_par3_188",
+        "par": 3,
+        "cohort_id": "scratch_amateur",
+        "cohort_name": "Scratch Amateur (0 Hdcp)",
+        "bellman_expected_strokes": 3.2348,
+        "static_expected_strokes": 3.3397,
+        "adaptation_value_strokes": 0.1049,
+        "mc_expected_strokes": 3.3457,
+        "score_std": 0.7826,
+        "score_to_par": 0.3457,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.106,
+        "par_pct": 0.5257,
+        "bogey_pct": 0.2887,
+        "double_plus_pct": 0.0797,
+        "fw_pct": 0.0,
+        "gir_pct": 0.5183,
+        "bunker_pct": 0.1473,
+        "water_pct": 0.0763,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "7i",
+          "aim_xy": [
+            197.0,
+            0.0
+          ],
+          "expected_strokes": 3.2348,
+          "mean_landing_xy": [
+            187.3,
+            -4.2
+          ],
+          "sigma_long_yd": 8.66,
+          "sigma_lat_yd": 9.53,
+          "fairway_prob": 0.006,
+          "green_prob": 0.6398,
+          "bunker_prob": 0.1184,
+          "water_prob": 0.0544,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "6i",
+          "aim_xy": [
+            190.0,
+            -3.0
+          ],
+          "expected_strokes": 3.3397,
+          "mean_landing_xy": [
+            190.9,
+            -8.1
+          ],
+          "sigma_long_yd": 9.44,
+          "sigma_lat_yd": 10.38,
+          "fairway_prob": 0.006,
+          "green_prob": 0.5213,
+          "bunker_prob": 0.0493,
+          "water_prob": 0.0544,
+          "ob_prob": 0.0
+        }
+      }
+    },
+    "par4": {
+      "tour_bomber": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_bomber",
+        "cohort_name": "TOUR Bomber",
+        "bellman_expected_strokes": 3.8513,
+        "static_expected_strokes": 3.8935,
+        "adaptation_value_strokes": 0.0422,
+        "mc_expected_strokes": 4.1127,
+        "score_std": 0.7377,
+        "score_to_par": 0.1127,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1787,
+        "par_pct": 0.5723,
+        "bogey_pct": 0.2077,
+        "double_plus_pct": 0.0413,
+        "fw_pct": 0.4333,
+        "gir_pct": 0.6687,
+        "bunker_pct": 0.1727,
+        "water_pct": 0.0,
+        "ob_pct": 0.0217,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            277.9,
+            -2.5
+          ],
+          "expected_strokes": 3.8513,
+          "mean_landing_xy": [
+            290.9,
+            -14.4
+          ],
+          "sigma_long_yd": 9.23,
+          "sigma_lat_yd": 16.9,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            277.9,
+            0.0
+          ],
+          "expected_strokes": 3.8935,
+          "mean_landing_xy": [
+            290.1,
+            -11.8
+          ],
+          "sigma_long_yd": 9.23,
+          "sigma_lat_yd": 16.9,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0493,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        }
+      },
+      "tour_precision": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_precision",
+        "cohort_name": "TOUR Precision",
+        "bellman_expected_strokes": 3.887,
+        "static_expected_strokes": 3.91,
+        "adaptation_value_strokes": 0.023,
+        "mc_expected_strokes": 4.1353,
+        "score_std": 0.7411,
+        "score_to_par": 0.1353,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1697,
+        "par_pct": 0.5693,
+        "bogey_pct": 0.2193,
+        "double_plus_pct": 0.0417,
+        "fw_pct": 0.467,
+        "gir_pct": 0.6497,
+        "bunker_pct": 0.1543,
+        "water_pct": 0.0,
+        "ob_pct": 0.0107,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            -10.1
+          ],
+          "expected_strokes": 3.887,
+          "mean_landing_xy": [
+            281.6,
+            -14.2
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            0.0
+          ],
+          "expected_strokes": 3.91,
+          "mean_landing_xy": [
+            282.8,
+            -3.6
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.5852,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0,
+          "ob_prob": 0.0026
+        }
+      },
+      "tour_balanced_elite": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_balanced_elite",
+        "cohort_name": "TOUR Balanced Elite",
+        "bellman_expected_strokes": 3.8229,
+        "static_expected_strokes": 3.8645,
+        "adaptation_value_strokes": 0.0416,
+        "mc_expected_strokes": 4.0503,
+        "score_std": 0.7554,
+        "score_to_par": 0.0503,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.2103,
+        "par_pct": 0.5773,
+        "bogey_pct": 0.1667,
+        "double_plus_pct": 0.0457,
+        "fw_pct": 0.5393,
+        "gir_pct": 0.745,
+        "bunker_pct": 0.17,
+        "water_pct": 0.0,
+        "ob_pct": 0.0073,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.1,
+            -2.5
+          ],
+          "expected_strokes": 3.8229,
+          "mean_landing_xy": [
+            292.5,
+            -9.9
+          ],
+          "sigma_long_yd": 8.57,
+          "sigma_lat_yd": 15.07,
+          "fairway_prob": 0.6976,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.1,
+            0.0
+          ],
+          "expected_strokes": 3.8645,
+          "mean_landing_xy": [
+            292.6,
+            -7.3
+          ],
+          "sigma_long_yd": 8.57,
+          "sigma_lat_yd": 15.07,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0,
+          "ob_prob": 0.0086
+        }
+      },
+      "tour_scrambler": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_scrambler",
+        "cohort_name": "TOUR Short-Game / Grinder",
+        "bellman_expected_strokes": 3.9246,
+        "static_expected_strokes": 3.9492,
+        "adaptation_value_strokes": 0.0246,
+        "mc_expected_strokes": 4.1913,
+        "score_std": 0.7587,
+        "score_to_par": 0.1913,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.155,
+        "par_pct": 0.551,
+        "bogey_pct": 0.2447,
+        "double_plus_pct": 0.0493,
+        "fw_pct": 0.444,
+        "gir_pct": 0.6133,
+        "bunker_pct": 0.1803,
+        "water_pct": 0.0,
+        "ob_pct": 0.0243,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.4,
+            -7.6
+          ],
+          "expected_strokes": 3.9246,
+          "mean_landing_xy": [
+            286.4,
+            -13.4
+          ],
+          "sigma_long_yd": 9.88,
+          "sigma_lat_yd": 17.7,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0493,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.4,
+            0.0
+          ],
+          "expected_strokes": 3.9492,
+          "mean_landing_xy": [
+            286.7,
+            -5.4
+          ],
+          "sigma_long_yd": 9.88,
+          "sigma_lat_yd": 17.7,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0,
+          "ob_prob": 0.0138
+        }
+      },
+      "tour_field_avg": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_field_avg",
+        "cohort_name": "TOUR Field Avg (3-Yr)",
+        "bellman_expected_strokes": 3.8948,
+        "static_expected_strokes": 3.9063,
+        "adaptation_value_strokes": 0.0115,
+        "mc_expected_strokes": 4.137,
+        "score_std": 0.7744,
+        "score_to_par": 0.137,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.182,
+        "par_pct": 0.5557,
+        "bogey_pct": 0.2077,
+        "double_plus_pct": 0.0547,
+        "fw_pct": 0.6787,
+        "gir_pct": 0.6853,
+        "bunker_pct": 0.172,
+        "water_pct": 0.0,
+        "ob_pct": 0.0013,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            269.0,
+            2.5
+          ],
+          "expected_strokes": 3.8948,
+          "mean_landing_xy": [
+            280.5,
+            -4.8
+          ],
+          "sigma_long_yd": 8.63,
+          "sigma_lat_yd": 13.88,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0,
+          "ob_prob": 0.0001
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.5,
+            0.0
+          ],
+          "expected_strokes": 3.9063,
+          "mean_landing_xy": [
+            288.3,
+            -7.2
+          ],
+          "sigma_long_yd": 9.17,
+          "sigma_lat_yd": 16.1,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        }
+      },
+      "scratch_amateur": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "scratch_amateur",
+        "cohort_name": "Scratch Amateur (0 Hdcp)",
+        "bellman_expected_strokes": 4.185,
+        "static_expected_strokes": 4.1878,
+        "adaptation_value_strokes": 0.0028,
+        "mc_expected_strokes": 4.4693,
+        "score_std": 0.754,
+        "score_to_par": 0.4693,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.0807,
+        "par_pct": 0.446,
+        "bogey_pct": 0.399,
+        "double_plus_pct": 0.0743,
+        "fw_pct": 0.574,
+        "gir_pct": 0.425,
+        "bunker_pct": 0.182,
+        "water_pct": 0.0,
+        "ob_pct": 0.0123,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            234.0,
+            -2.5
+          ],
+          "expected_strokes": 4.185,
+          "mean_landing_xy": [
+            247.4,
+            -9.9
+          ],
+          "sigma_long_yd": 9.53,
+          "sigma_lat_yd": 15.76,
+          "fairway_prob": 0.7469,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            243.1,
+            0.0
+          ],
+          "expected_strokes": 4.1878,
+          "mean_landing_xy": [
+            258.3,
+            -8.2
+          ],
+          "sigma_long_yd": 10.31,
+          "sigma_lat_yd": 18.61,
+          "fairway_prob": 0.6976,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0139
+        }
+      }
+    },
+    "par5": {
+      "tour_bomber": {
+        "hole_id": "canonical_par5_562",
+        "par": 5,
+        "cohort_id": "tour_bomber",
+        "cohort_name": "TOUR Bomber",
+        "bellman_expected_strokes": 4.3327,
+        "static_expected_strokes": 4.3555,
+        "adaptation_value_strokes": 0.0228,
+        "mc_expected_strokes": 4.8677,
+        "score_std": 1.023,
+        "score_to_par": -0.1323,
+        "eagle_pct": 0.0497,
+        "birdie_pct": 0.3513,
+        "par_pct": 0.3657,
+        "bogey_pct": 0.1603,
+        "double_plus_pct": 0.073,
+        "fw_pct": 0.6127,
+        "gir_pct": 0.6753,
+        "bunker_pct": 0.079,
+        "water_pct": 0.075,
+        "ob_pct": 0.004,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            273.1,
+            2.5
+          ],
+          "expected_strokes": 4.3327,
+          "mean_landing_xy": [
+            285.0,
+            -9.7
+          ],
+          "sigma_long_yd": 8.71,
+          "sigma_lat_yd": 14.61,
+          "fairway_prob": 0.7469,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0026
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            277.9,
+            0.0
+          ],
+          "expected_strokes": 4.3555,
+          "mean_landing_xy": [
+            292.5,
+            -11.8
+          ],
+          "sigma_long_yd": 9.23,
+          "sigma_lat_yd": 16.9,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        }
+      },
+      "tour_precision": {
+        "hole_id": "canonical_par5_562",
+        "par": 5,
+        "cohort_id": "tour_precision",
+        "cohort_name": "TOUR Precision",
+        "bellman_expected_strokes": 4.4476,
+        "static_expected_strokes": 4.4893,
+        "adaptation_value_strokes": 0.0417,
+        "mc_expected_strokes": 4.812,
+        "score_std": 0.8795,
+        "score_to_par": -0.188,
+        "eagle_pct": 0.0287,
+        "birdie_pct": 0.3477,
+        "par_pct": 0.4633,
+        "bogey_pct": 0.111,
+        "double_plus_pct": 0.0493,
+        "fw_pct": 0.6193,
+        "gir_pct": 0.8087,
+        "bunker_pct": 0.055,
+        "water_pct": 0.041,
+        "ob_pct": 0.003,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            -5.1
+          ],
+          "expected_strokes": 4.4476,
+          "mean_landing_xy": [
+            283.5,
+            -8.9
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.7529,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0026
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            0.0
+          ],
+          "expected_strokes": 4.4893,
+          "mean_landing_xy": [
+            283.0,
+            -3.6
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0001
+        }
+      },
+      "tour_balanced_elite": {
+        "hole_id": "canonical_par5_562",
+        "par": 5,
+        "cohort_id": "tour_balanced_elite",
+        "cohort_name": "TOUR Balanced Elite",
+        "bellman_expected_strokes": 4.2887,
+        "static_expected_strokes": 4.3187,
+        "adaptation_value_strokes": 0.03,
+        "mc_expected_strokes": 4.7683,
+        "score_std": 1.075,
+        "score_to_par": -0.2317,
+        "eagle_pct": 0.079,
+        "birdie_pct": 0.388,
+        "par_pct": 0.3047,
+        "bogey_pct": 0.151,
+        "double_plus_pct": 0.0773,
+        "fw_pct": 0.772,
+        "gir_pct": 0.6503,
+        "bunker_pct": 0.106,
+        "water_pct": 0.0927,
+        "ob_pct": 0.0003,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            274.2,
+            10.1
+          ],
+          "expected_strokes": 4.2887,
+          "mean_landing_xy": [
+            286.0,
+            2.9
+          ],
+          "sigma_long_yd": 8.08,
+          "sigma_lat_yd": 13.03,
+          "fairway_prob": 0.7554,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.1,
+            0.0
+          ],
+          "expected_strokes": 4.3187,
+          "mean_landing_xy": [
+            292.7,
+            -7.3
+          ],
+          "sigma_long_yd": 8.57,
+          "sigma_lat_yd": 15.07,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0543,
+          "water_prob": 0.0,
+          "ob_prob": 0.0026
+        }
+      },
+      "tour_scrambler": {
+        "hole_id": "canonical_par5_562",
+        "par": 5,
+        "cohort_id": "tour_scrambler",
+        "cohort_name": "TOUR Short-Game / Grinder",
+        "bellman_expected_strokes": 4.4223,
+        "static_expected_strokes": 4.4806,
+        "adaptation_value_strokes": 0.0583,
+        "mc_expected_strokes": 4.921,
+        "score_std": 0.9969,
+        "score_to_par": -0.079,
+        "eagle_pct": 0.0357,
+        "birdie_pct": 0.319,
+        "par_pct": 0.4237,
+        "bogey_pct": 0.1507,
+        "double_plus_pct": 0.071,
+        "fw_pct": 0.479,
+        "gir_pct": 0.7037,
+        "bunker_pct": 0.085,
+        "water_pct": 0.0633,
+        "ob_pct": 0.014,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.4,
+            -7.6
+          ],
+          "expected_strokes": 4.4223,
+          "mean_landing_xy": [
+            287.3,
+            -13.4
+          ],
+          "sigma_long_yd": 9.88,
+          "sigma_lat_yd": 17.7,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.4,
+            0.0
+          ],
+          "expected_strokes": 4.4806,
+          "mean_landing_xy": [
+            286.8,
+            -5.4
+          ],
+          "sigma_long_yd": 9.88,
+          "sigma_lat_yd": 17.7,
+          "fairway_prob": 0.5852,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0,
+          "ob_prob": 0.0088
+        }
+      },
+      "tour_field_avg": {
+        "hole_id": "canonical_par5_562",
+        "par": 5,
+        "cohort_id": "tour_field_avg",
+        "cohort_name": "TOUR Field Avg (3-Yr)",
+        "bellman_expected_strokes": 4.3543,
+        "static_expected_strokes": 4.3546,
+        "adaptation_value_strokes": 0.0003,
+        "mc_expected_strokes": 4.854,
+        "score_std": 1.0193,
+        "score_to_par": -0.146,
+        "eagle_pct": 0.0493,
+        "birdie_pct": 0.356,
+        "par_pct": 0.37,
+        "bogey_pct": 0.1537,
+        "double_plus_pct": 0.071,
+        "fw_pct": 0.6133,
+        "gir_pct": 0.6873,
+        "bunker_pct": 0.1277,
+        "water_pct": 0.0727,
+        "ob_pct": 0.0037,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.5,
+            15.2
+          ],
+          "expected_strokes": 4.3543,
+          "mean_landing_xy": [
+            288.5,
+            8.7
+          ],
+          "sigma_long_yd": 9.17,
+          "sigma_lat_yd": 16.1,
+          "fairway_prob": 0.6976,
+          "green_prob": 0.0,
+          "bunker_prob": 0.006,
+          "water_prob": 0.0,
+          "ob_prob": 0.0086
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.5,
+            0.0
+          ],
+          "expected_strokes": 4.3546,
+          "mean_landing_xy": [
+            288.4,
+            -7.2
+          ],
+          "sigma_long_yd": 9.17,
+          "sigma_lat_yd": 16.1,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0543,
+          "water_prob": 0.0,
+          "ob_prob": 0.0026
+        }
+      },
+      "scratch_amateur": {
+        "hole_id": "canonical_par5_562",
+        "par": 5,
+        "cohort_id": "scratch_amateur",
+        "cohort_name": "Scratch Amateur (0 Hdcp)",
+        "bellman_expected_strokes": 4.8089,
+        "static_expected_strokes": 4.8325,
+        "adaptation_value_strokes": 0.0236,
+        "mc_expected_strokes": 5.1233,
+        "score_std": 0.8766,
+        "score_to_par": 0.1233,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.222,
+        "par_pct": 0.53,
+        "bogey_pct": 0.1613,
+        "double_plus_pct": 0.0867,
+        "fw_pct": 0.4923,
+        "gir_pct": 0.7613,
+        "bunker_pct": 0.0623,
+        "water_pct": 0.0373,
+        "ob_pct": 0.019,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            243.1,
+            22.8
+          ],
+          "expected_strokes": 4.8089,
+          "mean_landing_xy": [
+            257.0,
+            15.8
+          ],
+          "sigma_long_yd": 10.31,
+          "sigma_lat_yd": 18.61,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            243.1,
+            0.0
+          ],
+          "expected_strokes": 4.8325,
+          "mean_landing_xy": [
+            258.3,
+            -8.2
+          ],
+          "sigma_long_yd": 10.31,
+          "sigma_lat_yd": 18.61,
+          "fairway_prob": 0.6976,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        }
+      }
+    }
+  },
+  "par4_counterfactual_demo": {
+    "baseline_par4": {
+      "tour_bomber": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_bomber",
+        "cohort_name": "TOUR Bomber",
+        "bellman_expected_strokes": 3.8513,
+        "static_expected_strokes": 3.8935,
+        "adaptation_value_strokes": 0.0422,
+        "mc_expected_strokes": 4.1127,
+        "score_std": 0.7377,
+        "score_to_par": 0.1127,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1787,
+        "par_pct": 0.5723,
+        "bogey_pct": 0.2077,
+        "double_plus_pct": 0.0413,
+        "fw_pct": 0.4333,
+        "gir_pct": 0.6687,
+        "bunker_pct": 0.1727,
+        "water_pct": 0.0,
+        "ob_pct": 0.0217,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            277.9,
+            -2.5
+          ],
+          "expected_strokes": 3.8513,
+          "mean_landing_xy": [
+            290.9,
+            -14.4
+          ],
+          "sigma_long_yd": 9.23,
+          "sigma_lat_yd": 16.9,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            277.9,
+            0.0
+          ],
+          "expected_strokes": 3.8935,
+          "mean_landing_xy": [
+            290.1,
+            -11.8
+          ],
+          "sigma_long_yd": 9.23,
+          "sigma_lat_yd": 16.9,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0493,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        }
+      },
+      "tour_precision": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_precision",
+        "cohort_name": "TOUR Precision",
+        "bellman_expected_strokes": 3.887,
+        "static_expected_strokes": 3.91,
+        "adaptation_value_strokes": 0.023,
+        "mc_expected_strokes": 4.1353,
+        "score_std": 0.7411,
+        "score_to_par": 0.1353,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1697,
+        "par_pct": 0.5693,
+        "bogey_pct": 0.2193,
+        "double_plus_pct": 0.0417,
+        "fw_pct": 0.467,
+        "gir_pct": 0.6497,
+        "bunker_pct": 0.1543,
+        "water_pct": 0.0,
+        "ob_pct": 0.0107,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            -10.1
+          ],
+          "expected_strokes": 3.887,
+          "mean_landing_xy": [
+            281.6,
+            -14.2
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.6285,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            0.0
+          ],
+          "expected_strokes": 3.91,
+          "mean_landing_xy": [
+            282.8,
+            -3.6
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.5852,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0,
+          "ob_prob": 0.0026
+        }
+      },
+      "tour_balanced_elite": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_balanced_elite",
+        "cohort_name": "TOUR Balanced Elite",
+        "bellman_expected_strokes": 3.8229,
+        "static_expected_strokes": 3.8645,
+        "adaptation_value_strokes": 0.0416,
+        "mc_expected_strokes": 4.0503,
+        "score_std": 0.7554,
+        "score_to_par": 0.0503,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.2103,
+        "par_pct": 0.5773,
+        "bogey_pct": 0.1667,
+        "double_plus_pct": 0.0457,
+        "fw_pct": 0.5393,
+        "gir_pct": 0.745,
+        "bunker_pct": 0.17,
+        "water_pct": 0.0,
+        "ob_pct": 0.0073,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.1,
+            -2.5
+          ],
+          "expected_strokes": 3.8229,
+          "mean_landing_xy": [
+            292.5,
+            -9.9
+          ],
+          "sigma_long_yd": 8.57,
+          "sigma_lat_yd": 15.07,
+          "fairway_prob": 0.6976,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.1,
+            0.0
+          ],
+          "expected_strokes": 3.8645,
+          "mean_landing_xy": [
+            292.6,
+            -7.3
+          ],
+          "sigma_long_yd": 8.57,
+          "sigma_lat_yd": 15.07,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0,
+          "ob_prob": 0.0086
+        }
+      },
+      "tour_field_avg": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_field_avg",
+        "cohort_name": "TOUR Field Avg (3-Yr)",
+        "bellman_expected_strokes": 3.8948,
+        "static_expected_strokes": 3.9063,
+        "adaptation_value_strokes": 0.0115,
+        "mc_expected_strokes": 4.137,
+        "score_std": 0.7744,
+        "score_to_par": 0.137,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.182,
+        "par_pct": 0.5557,
+        "bogey_pct": 0.2077,
+        "double_plus_pct": 0.0547,
+        "fw_pct": 0.6787,
+        "gir_pct": 0.6853,
+        "bunker_pct": 0.172,
+        "water_pct": 0.0,
+        "ob_pct": 0.0013,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            269.0,
+            2.5
+          ],
+          "expected_strokes": 3.8948,
+          "mean_landing_xy": [
+            280.5,
+            -4.8
+          ],
+          "sigma_long_yd": 8.63,
+          "sigma_lat_yd": 13.88,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0,
+          "ob_prob": 0.0001
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.5,
+            0.0
+          ],
+          "expected_strokes": 3.9063,
+          "mean_landing_xy": [
+            288.3,
+            -7.2
+          ],
+          "sigma_long_yd": 9.17,
+          "sigma_lat_yd": 16.1,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        }
+      },
+      "scratch_amateur": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "scratch_amateur",
+        "cohort_name": "Scratch Amateur (0 Hdcp)",
+        "bellman_expected_strokes": 4.185,
+        "static_expected_strokes": 4.1878,
+        "adaptation_value_strokes": 0.0028,
+        "mc_expected_strokes": 4.4693,
+        "score_std": 0.754,
+        "score_to_par": 0.4693,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.0807,
+        "par_pct": 0.446,
+        "bogey_pct": 0.399,
+        "double_plus_pct": 0.0743,
+        "fw_pct": 0.574,
+        "gir_pct": 0.425,
+        "bunker_pct": 0.182,
+        "water_pct": 0.0,
+        "ob_pct": 0.0123,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            234.0,
+            -2.5
+          ],
+          "expected_strokes": 4.185,
+          "mean_landing_xy": [
+            247.4,
+            -9.9
+          ],
+          "sigma_long_yd": 9.53,
+          "sigma_lat_yd": 15.76,
+          "fairway_prob": 0.7469,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0111
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            243.1,
+            0.0
+          ],
+          "expected_strokes": 4.1878,
+          "mean_landing_xy": [
+            258.3,
+            -8.2
+          ],
+          "sigma_long_yd": 10.31,
+          "sigma_lat_yd": 18.61,
+          "fairway_prob": 0.6976,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0139
+        }
+      }
+    },
+    "pinch_water_firm": {
+      "tour_bomber": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_bomber",
+        "cohort_name": "TOUR Bomber",
+        "bellman_expected_strokes": 3.9266,
+        "static_expected_strokes": 4.1526,
+        "adaptation_value_strokes": 0.226,
+        "mc_expected_strokes": 4.171,
+        "score_std": 0.7966,
+        "score_to_par": 0.171,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1747,
+        "par_pct": 0.5483,
+        "bogey_pct": 0.2113,
+        "double_plus_pct": 0.0657,
+        "fw_pct": 0.6357,
+        "gir_pct": 0.6557,
+        "bunker_pct": 0.209,
+        "water_pct": 0.012,
+        "ob_pct": 0.0017,
+        "tee_decision": {
+          "club_id": "5W_Hyb",
+          "aim_xy": [
+            266.3,
+            20.3
+          ],
+          "expected_strokes": 3.9266,
+          "mean_landing_xy": [
+            279.7,
+            8.4
+          ],
+          "sigma_long_yd": 8.31,
+          "sigma_lat_yd": 12.95,
+          "fairway_prob": 0.7469,
+          "green_prob": 0.0,
+          "bunker_prob": 0.006,
+          "water_prob": 0.0086,
+          "ob_prob": 0.0026
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            277.9,
+            0.0
+          ],
+          "expected_strokes": 4.1526,
+          "mean_landing_xy": [
+            295.3,
+            -11.8
+          ],
+          "sigma_long_yd": 9.23,
+          "sigma_lat_yd": 16.9,
+          "fairway_prob": 0.2947,
+          "green_prob": 0.0,
+          "bunker_prob": 0.3338,
+          "water_prob": 0.1703,
+          "ob_prob": 0.0113
+        }
+      },
+      "tour_precision": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_precision",
+        "cohort_name": "TOUR Precision",
+        "bellman_expected_strokes": 3.9292,
+        "static_expected_strokes": 4.2036,
+        "adaptation_value_strokes": 0.2744,
+        "mc_expected_strokes": 4.182,
+        "score_std": 0.8118,
+        "score_to_par": 0.182,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1777,
+        "par_pct": 0.536,
+        "bogey_pct": 0.217,
+        "double_plus_pct": 0.0693,
+        "fw_pct": 0.694,
+        "gir_pct": 0.66,
+        "bunker_pct": 0.169,
+        "water_pct": 0.041,
+        "ob_pct": 0.001,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            262.3,
+            0.0
+          ],
+          "expected_strokes": 3.9292,
+          "mean_landing_xy": [
+            280.4,
+            -3.5
+          ],
+          "sigma_long_yd": 8.33,
+          "sigma_lat_yd": 12.73,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0025,
+          "water_prob": 0.0026,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.6,
+            0.0
+          ],
+          "expected_strokes": 4.2036,
+          "mean_landing_xy": [
+            287.4,
+            -3.6
+          ],
+          "sigma_long_yd": 8.89,
+          "sigma_lat_yd": 14.81,
+          "fairway_prob": 0.5852,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1703,
+          "water_prob": 0.2172,
+          "ob_prob": 0.0026
+        }
+      },
+      "tour_balanced_elite": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_balanced_elite",
+        "cohort_name": "TOUR Balanced Elite",
+        "bellman_expected_strokes": 3.8814,
+        "static_expected_strokes": 4.2143,
+        "adaptation_value_strokes": 0.3329,
+        "mc_expected_strokes": 4.1503,
+        "score_std": 0.7937,
+        "score_to_par": 0.1503,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1833,
+        "par_pct": 0.5483,
+        "bogey_pct": 0.2053,
+        "double_plus_pct": 0.063,
+        "fw_pct": 0.874,
+        "gir_pct": 0.7137,
+        "bunker_pct": 0.1467,
+        "water_pct": 0.001,
+        "ob_pct": 0.0,
+        "tee_decision": {
+          "club_id": "4i",
+          "aim_xy": [
+            249.3,
+            7.6
+          ],
+          "expected_strokes": 3.8814,
+          "mean_landing_xy": [
+            261.5,
+            1.1
+          ],
+          "sigma_long_yd": 9.08,
+          "sigma_lat_yd": 9.99,
+          "fairway_prob": 0.9725,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0026,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.1,
+            0.0
+          ],
+          "expected_strokes": 4.2143,
+          "mean_landing_xy": [
+            296.8,
+            -7.3
+          ],
+          "sigma_long_yd": 8.57,
+          "sigma_lat_yd": 15.07,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1678,
+          "water_prob": 0.2197,
+          "ob_prob": 0.0086
+        }
+      },
+      "tour_field_avg": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_field_avg",
+        "cohort_name": "TOUR Field Avg (3-Yr)",
+        "bellman_expected_strokes": 3.9309,
+        "static_expected_strokes": 4.2185,
+        "adaptation_value_strokes": 0.2876,
+        "mc_expected_strokes": 4.208,
+        "score_std": 0.8248,
+        "score_to_par": 0.208,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1747,
+        "par_pct": 0.5217,
+        "bogey_pct": 0.2287,
+        "double_plus_pct": 0.075,
+        "fw_pct": 0.7427,
+        "gir_pct": 0.6533,
+        "bunker_pct": 0.1647,
+        "water_pct": 0.0343,
+        "ob_pct": 0.0007,
+        "tee_decision": {
+          "club_id": "5W_Hyb",
+          "aim_xy": [
+            262.5,
+            5.1
+          ],
+          "expected_strokes": 3.9309,
+          "mean_landing_xy": [
+            276.2,
+            -2.4
+          ],
+          "sigma_long_yd": 8.24,
+          "sigma_lat_yd": 12.31,
+          "fairway_prob": 0.7036,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0518,
+          "water_prob": 0.0026,
+          "ob_prob": 0.0
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            274.5,
+            0.0
+          ],
+          "expected_strokes": 4.2185,
+          "mean_landing_xy": [
+            292.8,
+            -7.2
+          ],
+          "sigma_long_yd": 9.17,
+          "sigma_lat_yd": 16.1,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1678,
+          "water_prob": 0.2196,
+          "ob_prob": 0.0111
+        }
+      },
+      "scratch_amateur": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "scratch_amateur",
+        "cohort_name": "Scratch Amateur (0 Hdcp)",
+        "bellman_expected_strokes": 4.1609,
+        "static_expected_strokes": 4.2865,
+        "adaptation_value_strokes": 0.1256,
+        "mc_expected_strokes": 4.502,
+        "score_std": 0.7794,
+        "score_to_par": 0.502,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.0857,
+        "par_pct": 0.4167,
+        "bogey_pct": 0.4107,
+        "double_plus_pct": 0.087,
+        "fw_pct": 0.5117,
+        "gir_pct": 0.4037,
+        "bunker_pct": 0.189,
+        "water_pct": 0.0,
+        "ob_pct": 0.012,
+        "tee_decision": {
+          "club_id": "5W_Hyb",
+          "aim_xy": [
+            230.2,
+            -5.1
+          ],
+          "expected_strokes": 4.1609,
+          "mean_landing_xy": [
+            246.2,
+            -13.1
+          ],
+          "sigma_long_yd": 9.17,
+          "sigma_lat_yd": 14.09,
+          "fairway_prob": 0.7494,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0113
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            243.1,
+            0.0
+          ],
+          "expected_strokes": 4.2865,
+          "mean_landing_xy": [
+            263.6,
+            -8.2
+          ],
+          "sigma_long_yd": 10.31,
+          "sigma_lat_yd": 18.61,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0518,
+          "ob_prob": 0.0139
+        }
+      }
+    },
+    "crosswind_major": {
+      "tour_bomber": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_bomber",
+        "cohort_name": "TOUR Bomber",
+        "bellman_expected_strokes": 3.996,
+        "static_expected_strokes": 4.9603,
+        "adaptation_value_strokes": 0.9643,
+        "mc_expected_strokes": 4.192,
+        "score_std": 0.8141,
+        "score_to_par": 0.192,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1773,
+        "par_pct": 0.526,
+        "bogey_pct": 0.2277,
+        "double_plus_pct": 0.069,
+        "fw_pct": 0.5713,
+        "gir_pct": 0.631,
+        "bunker_pct": 0.2647,
+        "water_pct": 0.0517,
+        "ob_pct": 0.0027,
+        "tee_decision": {
+          "club_id": "3W",
+          "aim_xy": [
+            274.2,
+            38.0
+          ],
+          "expected_strokes": 3.996,
+          "mean_landing_xy": [
+            293.5,
+            3.4
+          ],
+          "sigma_long_yd": 8.74,
+          "sigma_lat_yd": 14.67,
+          "fairway_prob": 0.5816,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0493,
+          "water_prob": 0.0086,
+          "ob_prob": 0.0028
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.0,
+            0.0
+          ],
+          "expected_strokes": 4.9603,
+          "mean_landing_xy": [
+            285.2,
+            -34.0
+          ],
+          "sigma_long_yd": 9.26,
+          "sigma_lat_yd": 16.96,
+          "fairway_prob": 0.1729,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0085,
+          "water_prob": 0.5273,
+          "ob_prob": 0.2308
+        }
+      },
+      "tour_precision": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_precision",
+        "cohort_name": "TOUR Precision",
+        "bellman_expected_strokes": 4.0044,
+        "static_expected_strokes": 4.5571,
+        "adaptation_value_strokes": 0.5527,
+        "mc_expected_strokes": 4.2,
+        "score_std": 0.8408,
+        "score_to_par": 0.2,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1887,
+        "par_pct": 0.5033,
+        "bogey_pct": 0.2313,
+        "double_plus_pct": 0.0767,
+        "fw_pct": 0.5807,
+        "gir_pct": 0.6207,
+        "bunker_pct": 0.2497,
+        "water_pct": 0.0473,
+        "ob_pct": 0.0027,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.9,
+            25.3
+          ],
+          "expected_strokes": 4.0044,
+          "mean_landing_xy": [
+            289.5,
+            2.4
+          ],
+          "sigma_long_yd": 8.9,
+          "sigma_lat_yd": 14.83,
+          "fairway_prob": 0.5816,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0493,
+          "water_prob": 0.0086,
+          "ob_prob": 0.0028
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            268.9,
+            0.0
+          ],
+          "expected_strokes": 4.5571,
+          "mean_landing_xy": [
+            278.0,
+            -24.8
+          ],
+          "sigma_long_yd": 8.9,
+          "sigma_lat_yd": 14.83,
+          "fairway_prob": 0.2247,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0085,
+          "water_prob": 0.3363,
+          "ob_prob": 0.0138
+        }
+      },
+      "tour_balanced_elite": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_balanced_elite",
+        "cohort_name": "TOUR Balanced Elite",
+        "bellman_expected_strokes": 3.9147,
+        "static_expected_strokes": 4.8459,
+        "adaptation_value_strokes": 0.9312,
+        "mc_expected_strokes": 4.1077,
+        "score_std": 0.7687,
+        "score_to_par": 0.1077,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.195,
+        "par_pct": 0.5513,
+        "bogey_pct": 0.208,
+        "double_plus_pct": 0.0457,
+        "fw_pct": 0.444,
+        "gir_pct": 0.663,
+        "bunker_pct": 0.3113,
+        "water_pct": 0.023,
+        "ob_pct": 0.0073,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.7,
+            38.0
+          ],
+          "expected_strokes": 3.9147,
+          "mean_landing_xy": [
+            299.2,
+            10.8
+          ],
+          "sigma_long_yd": 8.59,
+          "sigma_lat_yd": 15.11,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1184,
+          "water_prob": 0.0111,
+          "ob_prob": 0.0086
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            279.7,
+            0.0
+          ],
+          "expected_strokes": 4.8459,
+          "mean_landing_xy": [
+            286.4,
+            -29.6
+          ],
+          "sigma_long_yd": 8.59,
+          "sigma_lat_yd": 15.11,
+          "fairway_prob": 0.2222,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0085,
+          "water_prob": 0.5298,
+          "ob_prob": 0.1815
+        }
+      },
+      "tour_field_avg": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "tour_field_avg",
+        "cohort_name": "TOUR Field Avg (3-Yr)",
+        "bellman_expected_strokes": 3.9973,
+        "static_expected_strokes": 4.9428,
+        "adaptation_value_strokes": 0.9455,
+        "mc_expected_strokes": 4.187,
+        "score_std": 0.7926,
+        "score_to_par": 0.187,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.1753,
+        "par_pct": 0.5233,
+        "bogey_pct": 0.242,
+        "double_plus_pct": 0.0593,
+        "fw_pct": 0.4283,
+        "gir_pct": 0.608,
+        "bunker_pct": 0.305,
+        "water_pct": 0.0257,
+        "ob_pct": 0.0113,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            275.1,
+            38.0
+          ],
+          "expected_strokes": 3.9973,
+          "mean_landing_xy": [
+            294.8,
+            11.4
+          ],
+          "sigma_long_yd": 9.19,
+          "sigma_lat_yd": 16.13,
+          "fairway_prob": 0.5791,
+          "green_prob": 0.0,
+          "bunker_prob": 0.1184,
+          "water_prob": 0.0086,
+          "ob_prob": 0.0111
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            275.1,
+            0.0
+          ],
+          "expected_strokes": 4.9428,
+          "mean_landing_xy": [
+            282.4,
+            -29.1
+          ],
+          "sigma_long_yd": 9.19,
+          "sigma_lat_yd": 16.13,
+          "fairway_prob": 0.2222,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0145,
+          "water_prob": 0.5238,
+          "ob_prob": 0.1815
+        }
+      },
+      "scratch_amateur": {
+        "hole_id": "canonical_par4_442",
+        "par": 4,
+        "cohort_id": "scratch_amateur",
+        "cohort_name": "Scratch Amateur (0 Hdcp)",
+        "bellman_expected_strokes": 4.2483,
+        "static_expected_strokes": 4.5035,
+        "adaptation_value_strokes": 0.2552,
+        "mc_expected_strokes": 4.5313,
+        "score_std": 0.8225,
+        "score_to_par": 0.5313,
+        "eagle_pct": 0.0,
+        "birdie_pct": 0.0907,
+        "par_pct": 0.4057,
+        "bogey_pct": 0.39,
+        "double_plus_pct": 0.1137,
+        "fw_pct": 0.54,
+        "gir_pct": 0.4173,
+        "bunker_pct": 0.2163,
+        "water_pct": 0.007,
+        "ob_pct": 0.02,
+        "tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            244.1,
+            22.8
+          ],
+          "expected_strokes": 4.2483,
+          "mean_landing_xy": [
+            266.1,
+            -2.1
+          ],
+          "sigma_long_yd": 10.35,
+          "sigma_lat_yd": 18.69,
+          "fairway_prob": 0.5298,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.0198
+        },
+        "static_tee_decision": {
+          "club_id": "Driver",
+          "aim_xy": [
+            244.1,
+            0.0
+          ],
+          "expected_strokes": 4.5035,
+          "mean_landing_xy": [
+            254.9,
+            -26.8
+          ],
+          "sigma_long_yd": 10.35,
+          "sigma_lat_yd": 18.69,
+          "fairway_prob": 0.2222,
+          "green_prob": 0.0,
+          "bunker_prob": 0.0,
+          "water_prob": 0.0,
+          "ob_prob": 0.1815
+        }
+      }
+    }
+  }
+}

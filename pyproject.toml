@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "golf-course-counterfactual-sim"
+version = "0.1.0"
+description = "Golf course design & hole-level hazard counterfactual simulator with 3-year PGA Tour player cohorts, aerodynamic shot-dispersion physics, and Bellman DP optimal strategy."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Aaron Partin" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "shapely>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+ui = [
+    "fastapi>=0.111",
+    "uvicorn>=0.30",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
