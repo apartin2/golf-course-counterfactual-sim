@@ -11,8 +11,8 @@ Move a fairway bunker, pinch a landing zone at `300 yd`, add a water hazard, or 
 ## Series 8 Roadmap
 
 * **Part 1 (Done):** *3-Year PGA Tour Cohorts, 3D Aerodynamic Shot Dispersion & Bellman DP Optimal Strategy* — Live ESPN 3-season (`2024–2026`) PGA Tour archetype clustering, 3D RK4 drag+Magnus+wind ball-flight lookup, `Shapely` 2D polygons + `1-yard` rasterized canonical Par 3/4/5 templates, Bellman backward-induction value maps `V*(x, y)`, and Par 3/4/5 calibration + hazard/wind counterfactual proof.
-* **Part 2 (Next):** *Real OpenStreetMap Tournament Holes & Multi-Objective Pareto Hazard Optimizer* — Overpass API importer for real championship holes (e.g., TPC Sawgrass, Torrey Pines, Bethpage), interpretable Architect Edit Sweep, and constrained NSGA-II / differential-evolution layout optimization balancing skill separation, strategic variety, and bomber neutrality.
-* **Part 3 (Planned):** *Interactive Architect Studio (`FastAPI` + HTML5 Canvas)* — Drag-and-drop bunkers, pins, and tees with live Bellman expected-strokes heatmaps, dispersion ellipses, wind/firmness sliders, and instant cohort counterfactual deltas.
+* **Part 2 (Done):** *Real OpenStreetMap Tournament Holes & Multi-Objective Pareto Hazard Optimizer* — Live Overpass API importer projecting real PGA Tour holes (`TPC Sawgrass Stadium #17/#10/#16` & `Bethpage Black #18`, bundled offline for CI), interpretable 8-edit **Architect Edit Sweep**, and constrained **NSGA-II** multi-objective Pareto layout optimization balancing bomber neutrality, skill separation, and championship difficulty under non-overlap and playability constraints.
+* **Part 3 (Next):** *Interactive Architect Studio (`FastAPI` + HTML5 Canvas)* — Drag-and-drop bunkers, pins, and tees with live Bellman expected-strokes heatmaps, dispersion ellipses, wind/firmness sliders, and instant cohort counterfactual deltas.
 
 ---
 
@@ -63,6 +63,46 @@ Testing two architectural/weather interventions on the `442 yd` Par 4 shows why 
 
 ---
 
+## Part 2 Results: Real OpenStreetMap Holes, Edit Sweep & Constrained NSGA-II Pareto Optimization
+
+### 1. Real OpenStreetMap PGA Tour Holes (`osm_import.py`, `© OpenStreetMap contributors, ODbL`)
+
+`course_sim.osm_import` fetches live golf features (`golf=hole`, `fairway`, `green`, `bunker`, `water_hazard`, `natural=water`, `natural=wood`) from Overpass API, projects WGS84 coordinates into local tee-to-green yards, filters adjacent-hole bleed, and protects island greens & pot bunkers from enclosing water polygons. Four real championship holes are bundled offline in `src/course_sim/fixtures/osm_real_holes.json`:
+
+| Real OSM Hole (`OSM Way #`) | Par / Yds | `Balanced Elite` | `Bomber` (`Club`) | `Precision` (`Club`) | `Scratch` | Bomber Edge (`Prec − Bomb`) | Key Behavior |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **TPC Sawgrass #17 — Calm** (`#902255233`) | 3 / 140 | **2.795** | 2.861 (`9i`) | 2.814 (`PW`) | 3.148 | **`−0.047`** | Precision beats Bomber; `3.1%` vs `8.8%` water |
+| **TPC Sawgrass #17 — `15 mph` Wind** | 3 / 140 | **3.019** | 3.120 (`PW`) | 3.032 (`9i`) | 3.358 | **`−0.089`** | `+1.30` stroke adapt gain; `15.6%` Bomber water |
+| **TPC Sawgrass #10** (`#902255222`) | 4 / 403 | **3.735** | 3.748 (`3W`) | 3.782 (`5W_Hyb`) | 4.168 | `+0.034` | Both club down below Pete Dye's monster bunker |
+| **TPC Sawgrass #16** (`#902255232`) | 5 / 513 | **4.151** | 4.200 (`Driver`) | 4.195 (`3W`) | 4.766 | **`−0.005`** | Dead-neutral risk-reward Par 5; water right |
+| **Bethpage Black #18** (`#796936188`) | 4 / 415 | **3.712** | 3.731 (`3W`) | 3.799 (`Driver`) | 4.118 | `+0.068` | 15-bunker gauntlet forces Bomber down to `3W` |
+
+![Real OpenStreetMap PGA Tour Holes with Bellman Optimal Ellipses](figures/04_osm_real_tournament_holes_bellman.png)
+
+### 2. Interpretable Architect Edit Sweep on Real Bethpage Black #18
+
+Sweeping 8 concrete architectural/setup edits on real OSM **Bethpage Black #18** isolates which levers alter scoring difficulty vs. bomber advantage vs. skill separation:
+
+* **`Major Setup (Firm + 1.35× Rough)`:** Slashes Bomber's edge by **`−0.057`** (`+0.068 → +0.011`) while expanding skill separation (`Scratch − Elite`) by **`+0.054`** (`0.407 → 0.461`).
+* **`Back Tee (+25 yd)`:** Raises Tour field scoring by **`+0.076`**, forces Bomber down to `5W_Hyb`, cuts Bomber's edge by **`−0.030`**, and boosts skill separation to `0.428`.
+* **`Tucked Sunday Pin`:** Adds **`+0.048`** strokes to Tour scoring with **`0.000`** shift in Bomber edge—pure approach difficulty independent of tee strategy.
+
+![Architect Edit Sweep Counterfactuals on Bethpage Black #18](figures/05_architect_edit_sweep_counterfactuals.png)
+
+### 3. Constrained Multi-Objective Pareto Optimizer (`NSGA-II`, 128 Candidates → 72 Feasible → 11 Pareto-Optimal)
+
+Searching 7 continuous architectural controls (two strategic fairway bunkers' `(x, y, rx)`, landing-zone fairway pinch, and tee yardage) under hard **non-overlap (`>= 10 yd`), green clearance (`>= 22 yd`), minimum playable fairway width (`>= 16 yd`), and amateur playability (`Scratch <= Par + 1.15`)** constraints on the `442 yd` Canonical Par 4:
+
+| Design (Full `6-yd` DP + `2,500` MC Verification) | Yardage | Min FW Width | Bomber (`Club`) | Precision (`Club`) | Bomber Edge (`Prec − Bomb`) | Skill Sep (`Scratch − Elite`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Baseline Canonical Par 4** | 442 yd | 24.5 yd | 3.830 (`3W`) | 3.869 (`5W_Hyb`) | `+0.039` | `0.354` |
+| **Pareto Balanced Knee (`#118`, Neutralizer)** | **467 yd** (`+22 yd` tee) | **23.4 yd** | 3.923 (`5W_Hyb`) | 3.921 (`Driver`) | **`−0.002`** (**95% neutralized!**) | **`0.404`** (`+0.050`) |
+| **Pareto Max Skill-Separator (`#67`)** | **466 yd** (`+21 yd` tee) | **17.2 yd** | 3.924 (`5W_Hyb`) | 3.917 (`Driver`) | **`−0.007`** | **`0.408`** (`0.447` search) |
+
+![Constrained NSGA-II Pareto Frontier and Baseline vs Optimized Par 4 Layouts](figures/06_pareto_frontier_and_optimized_layouts.png)
+
+---
+
 ## Reproducing Locally
 
 ```bash
@@ -70,9 +110,12 @@ Testing two architectural/weather interventions on the `442 yd` Par 4 shows why 
 uv venv .venv --python 3.12
 uv pip install -e ".[dev]"
 
-# 2. Run offline unit tests (3D RK4 flight physics, cohort dispersion, Shapely grids, Bellman DP)
+# 2. Run all 8 offline unit & integration tests (Part 1 + Part 2)
 pytest -v
 
-# 3. Run Part 1 benchmark (fetches/caches 2024-2026 ESPN PGA stats and regenerates results/ + figures/)
+# 3. Run Part 1 benchmark (fetches/caches 2024-2026 ESPN PGA stats and regenerates Figures 01-03)
 python scripts/run_part1_calibration_benchmark.py
+
+# 4. Run Part 2 benchmark (4 real OSM holes, 8-edit Bethpage sweep, NSGA-II Pareto optimizer -> Figures 04-06)
+python scripts/run_part2_osm_and_pareto_benchmark.py
 ```

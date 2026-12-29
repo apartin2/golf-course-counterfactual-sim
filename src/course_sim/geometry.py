@@ -8,7 +8,7 @@ from typing import Callable, Optional
 
 import numpy as np
 from shapely.affinity import rotate, scale
-from shapely.geometry import Point, Polygon
+from shapely.geometry import MultiPolygon, Point, Polygon, mapping, shape
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
@@ -139,7 +139,7 @@ class HoleLayout:
     tee_xy: tuple[float, float]
     pin_xy: tuple[float, float]
     green_center_xy: tuple[float, float]
-    fairway: Optional[Polygon]
+    fairway: Optional[Polygon | MultiPolygon]
     green: Polygon
     fairway_bunkers: list[Polygon] = field(default_factory=list)
     greenside_bunkers: list[Polygon] = field(default_factory=list)
@@ -148,10 +148,68 @@ class HoleLayout:
     x_bounds: tuple[float, float] = (-20.0, 500.0)
     y_bounds: tuple[float, float] = (-75.0, 75.0)
     elevation_fn: Optional[Callable[[np.ndarray, np.ndarray], np.ndarray]] = None
+    metadata: dict = field(default_factory=dict)
 
     @property
     def yardage(self) -> float:
         return float(math.hypot(self.pin_xy[0] - self.tee_xy[0], self.pin_xy[1] - self.tee_xy[1]))
+
+    def to_dict(self) -> dict:
+        """Serialize HoleLayout geometry (GeoJSON-like local yard coordinates) to a JSON-safe dict."""
+        return {
+            "hole_id": self.hole_id,
+            "name": self.name,
+            "par": int(self.par),
+            "tee_xy": [float(self.tee_xy[0]), float(self.tee_xy[1])],
+            "pin_xy": [float(self.pin_xy[0]), float(self.pin_xy[1])],
+            "green_center_xy": [float(self.green_center_xy[0]), float(self.green_center_xy[1])],
+            "fairway": mapping(self.fairway) if self.fairway is not None else None,
+            "green": mapping(self.green),
+            "fairway_bunkers": [mapping(p) for p in self.fairway_bunkers],
+            "greenside_bunkers": [mapping(p) for p in self.greenside_bunkers],
+            "water_hazards": [mapping(p) for p in self.water_hazards],
+            "trees_ob": [mapping(p) for p in self.trees_ob],
+            "x_bounds": [float(self.x_bounds[0]), float(self.x_bounds[1])],
+            "y_bounds": [float(self.y_bounds[0]), float(self.y_bounds[1])],
+            "metadata": dict(self.metadata),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "HoleLayout":
+        """Deserialize a HoleLayout from `to_dict()` output."""
+        fw_raw = data.get("fairway")
+        fw = shape(fw_raw).buffer(0.0) if fw_raw is not None else None
+        grn = shape(data["green"]).buffer(0.0)
+        if isinstance(grn, MultiPolygon):
+            grn = max(grn.geoms, key=lambda g: g.area)
+
+        def _load_list(items: list) -> list[Polygon]:
+            out: list[Polygon] = []
+            for item in items:
+                g = shape(item).buffer(0.0)
+                if isinstance(g, Polygon) and not g.is_empty:
+                    out.append(g)
+                elif isinstance(g, MultiPolygon):
+                    out.extend([sub for sub in g.geoms if not sub.is_empty])
+            return out
+
+        return cls(
+            hole_id=str(data["hole_id"]),
+            name=str(data["name"]),
+            par=int(data["par"]),
+            tee_xy=(float(data["tee_xy"][0]), float(data["tee_xy"][1])),
+            pin_xy=(float(data["pin_xy"][0]), float(data["pin_xy"][1])),
+            green_center_xy=(float(data["green_center_xy"][0]), float(data["green_center_xy"][1])),
+            fairway=fw,
+            green=grn,
+            fairway_bunkers=_load_list(data.get("fairway_bunkers", [])),
+            greenside_bunkers=_load_list(data.get("greenside_bunkers", [])),
+            water_hazards=_load_list(data.get("water_hazards", [])),
+            trees_ob=_load_list(data.get("trees_ob", [])),
+            x_bounds=(float(data["x_bounds"][0]), float(data["x_bounds"][1])),
+            y_bounds=(float(data["y_bounds"][0]), float(data["y_bounds"][1])),
+            metadata=dict(data.get("metadata", {})),
+        )
 
     def rasterize(self, resolution_yd: float = 1.0) -> HoleGrid:
         """Rasterize Shapely polygons onto a `resolution_yd` grid with strict precedence."""
@@ -167,10 +225,20 @@ class HoleLayout:
         # Default playable corridor is rough (2)
         lie_grid = np.full((ny, nx), LIE_ROUGH, dtype=np.uint8)
 
-        def _paint(polys: list[Polygon] | Optional[Polygon], code: int) -> None:
+        def _paint(polys: list[Polygon] | Optional[Polygon | MultiPolygon], code: int) -> None:
             if polys is None:
                 return
-            plist = [polys] if isinstance(polys, Polygon) else polys
+            if isinstance(polys, Polygon):
+                plist = [polys]
+            elif isinstance(polys, MultiPolygon):
+                plist = list(polys.geoms)
+            else:
+                plist = []
+                for item in polys:
+                    if isinstance(item, Polygon):
+                        plist.append(item)
+                    elif isinstance(item, MultiPolygon):
+                        plist.extend(list(item.geoms))
             for poly in plist:
                 if poly is None or poly.is_empty:
                     continue

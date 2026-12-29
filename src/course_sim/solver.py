@@ -508,9 +508,21 @@ def solve_hole_bellman(
             ob_prob=round(st_s["ob"], 4),
         )
     else:
-        # Par 4 / Par 5: evaluate Driver, 3W, 5W_Hyb, 4i across 31 lateral aim lines (covers 15+ mph crosswinds)
+        # Par 4 / Par 5: dynamically span fairway y-range (handles sharp doglegs) plus crosswind aim margin
         tee_clubs = [profiles[(cid, "tee")] for cid in ("Driver", "3W", "5W_Hyb", "4i")]
-        lat_offsets = np.linspace(-38.0, 38.0, 31)
+        fw_iy, fw_ix = np.where(grid.lie_grid == LIE_FAIRWAY)
+        if len(fw_iy) > 0:
+            fw_xs = grid.x_min + fw_ix * grid.resolution_yd
+            fw_ys = grid.y_min + fw_iy * grid.resolution_yd
+            lat_lo = max(y_min + 6.0, min(-38.0, float(np.percentile(fw_ys, 5)) - 22.0))
+            lat_hi = min(y_max - 6.0, max(38.0, float(np.percentile(fw_ys, 95)) + 22.0))
+            # Centerline y in the primary tee landing zone (220..310 yd) for static baseline
+            lz_mask = (fw_xs >= 210.0) & (fw_xs <= 310.0)
+            static_y = float(np.median(fw_ys[lz_mask])) if np.any(lz_mask) else float(np.median(fw_ys))
+        else:
+            lat_lo, lat_hi, static_y = -38.0, 38.0, 0.0
+        n_lat = max(31, int(math.ceil((lat_hi - lat_lo) / 2.5)) + 1)
+        lat_offsets = np.linspace(lat_lo, lat_hi, n_lat)
         for prof in tee_clubs:
             aim_x = min(gx - 15.0, tx + prof.carry_yd)
             for ay in lat_offsets:
@@ -531,14 +543,22 @@ def solve_hole_bellman(
                         water_prob=round(st["water"], 4),
                         ob_prob=round(st["ob"], 4),
                     )
-        # Static baseline on Par 4/5: always hit Driver down the geometric centerline (y=0)
+        # Static baseline on Par 4/5: always hit Driver down the landing-zone fairway centerline
         p_drv = profiles[("Driver", "tee")]
         ev_s, st_s = _evaluate_shot_expected_value(
-            grid, (tx, ty), (min(gx - 15.0, tx + p_drv.carry_yd), 0.0), p_drv, z_l, z_t, w_q, _lookup_bellman, rehit_penalty_value=grid.par + 0.3
+            grid,
+            (tx, ty),
+            (min(gx - 15.0, tx + p_drv.carry_yd), static_y),
+            p_drv,
+            z_l,
+            z_t,
+            w_q,
+            _lookup_bellman,
+            rehit_penalty_value=grid.par + 0.3,
         )
         static_tee = TeePolicyDecision(
             club_id="Driver",
-            aim_xy=(round(min(gx - 15.0, tx + p_drv.carry_yd), 1), 0.0),
+            aim_xy=(round(min(gx - 15.0, tx + p_drv.carry_yd), 1), round(static_y, 1)),
             expected_strokes=round(ev_s, 4),
             mean_landing_xy=(round(st_s["mean_x"], 1), round(st_s["mean_y"], 1)),
             sigma_long_yd=p_drv.sigma_long_yd,
@@ -551,6 +571,39 @@ def solve_hole_bellman(
         )
 
     assert best_tee is not None
+
+    # Fast deterministic path for multi-objective optimization (n_mc_rounds == 0)
+    if int(n_mc_rounds) <= 0:
+        report = HoleOutcomeReport(
+            hole_id=grid.hole_id,
+            par=grid.par,
+            cohort_id=cohort.cohort_id,
+            cohort_name=cohort.display_name,
+            bellman_expected_strokes=best_tee.expected_strokes,
+            static_expected_strokes=static_tee.expected_strokes,
+            adaptation_value_strokes=round(static_tee.expected_strokes - best_tee.expected_strokes, 4),
+            mc_expected_strokes=best_tee.expected_strokes,
+            score_std=0.0,
+            score_to_par=round(best_tee.expected_strokes - grid.par, 4),
+            eagle_pct=0.0,
+            birdie_pct=0.0,
+            par_pct=0.0,
+            bogey_pct=0.0,
+            double_plus_pct=0.0,
+            fw_pct=best_tee.fairway_prob if grid.par >= 4 else 0.0,
+            gir_pct=best_tee.green_prob if grid.par == 3 else 0.0,
+            bunker_pct=best_tee.bunker_prob,
+            water_pct=best_tee.water_prob,
+            ob_pct=best_tee.ob_prob,
+            tee_decision=best_tee,
+            static_tee_decision=static_tee,
+        )
+        return BellmanHoleSolution(
+            report=report,
+            value_map_xy=v_coarse,
+            coarse_xs=c_xs,
+            coarse_ys=c_ys,
+        )
 
     # 4. Policy-Conditioned Vectorized Monte Carlo Rollouts (N rounds) for exact score distribution, FW%, GIR%
     rng = np.random.default_rng(seed)

@@ -1,0 +1,967 @@
+{
+  "runtime_seconds": 533.68,
+  "osm_real_holes": {
+    "tpc_sawgrass_17": {
+      "name": "TPC Sawgrass Stadium #17 (Island Green)",
+      "par": 3,
+      "yardage": 140.0,
+      "osm_way_id": 902255233,
+      "n_fw_bunkers": 0,
+      "n_gs_bunkers": 1,
+      "n_water_hazards": 1,
+      "cohorts": {
+        "tour_balanced_elite": {
+          "bellman_ev": 2.7947,
+          "static_ev": 2.7947,
+          "adaptation_gain": 0.0,
+          "mc_ev": 2.8936,
+          "fw_pct": 0.0,
+          "gir_pct": 0.8916,
+          "bunker_pct": 0.0016,
+          "water_pct": 0.0712,
+          "birdie_pct": 0.2684,
+          "double_plus_pct": 0.0324,
+          "tee_club": "PW",
+          "aim_xy": [
+            139.9,
+            -3.9
+          ],
+          "mean_landing_xy": [
+            140.0,
+            -5.2
+          ]
+        },
+        "tour_bomber": {
+          "bellman_ev": 2.8608,
+          "static_ev": 2.9793,
+          "adaptation_gain": 0.1185,
+          "mc_ev": 2.9532,
+          "fw_pct": 0.0,
+          "gir_pct": 0.8716,
+          "bunker_pct": 0.0016,
+          "water_pct": 0.0876,
+          "birdie_pct": 0.2356,
+          "double_plus_pct": 0.038,
+          "tee_club": "9i",
+          "aim_xy": [
+            140.9,
+            -0.9
+          ],
+          "mean_landing_xy": [
+            141.0,
+            -3.9
+          ]
+        },
+        "tour_precision": {
+          "bellman_ev": 2.814,
+          "static_ev": 2.814,
+          "adaptation_gain": 0.0,
+          "mc_ev": 2.9244,
+          "fw_pct": 0.0,
+          "gir_pct": 0.8796,
+          "bunker_pct": 0.002,
+          "water_pct": 0.0716,
+          "birdie_pct": 0.25,
+          "double_plus_pct": 0.038,
+          "tee_club": "PW",
+          "aim_xy": [
+            139.9,
+            -3.9
+          ],
+          "mean_landing_xy": [
+            140.2,
+            -4.5
+          ]
+        },
+        "scratch_amateur": {
+          "bellman_ev": 3.1481,
+          "static_ev": 3.2957,
+          "adaptation_gain": 0.1476,
+          "mc_ev": 3.2772,
+          "fw_pct": 0.0,
+          "gir_pct": 0.7228,
+          "bunker_pct": 0.0152,
+          "water_pct": 0.1808,
+          "birdie_pct": 0.1564,
+          "double_plus_pct": 0.142,
+          "tee_club": "9i",
+          "aim_xy": [
+            134.9,
+            -0.9
+          ],
+          "mean_landing_xy": [
+            135.4,
+            -2.7
+          ]
+        }
+      },
+      "wind_15mph_stress": {
+        "tour_balanced_elite": {
+          "bellman_ev": 3.0187,
+          "static_ev": 4.2599,
+          "adaptation_gain": 1.2412,
+          "mc_ev": 3.0112,
+          "gir_pct": 0.8108,
+          "water_pct": 0.102,
+          "double_plus_pct": 0.06,
+          "tee_club": "PW"
+        },
+        "tour_bomber": {
+          "bellman_ev": 3.1204,
+          "static_ev": 4.4224,
+          "adaptation_gain": 1.302,
+          "mc_ev": 3.1504,
+          "gir_pct": 0.7464,
+          "water_pct": 0.1556,
+          "double_plus_pct": 0.0992,
+          "tee_club": "PW"
+        },
+        "tour_precision": {
+          "bellman_ev": 3.0319,
+          "static_ev": 4.2316,
+          "adaptation_gain": 1.1997,
+          "mc_ev": 3.0164,
+          "gir_pct": 0.8176,
+          "water_pct": 0.1,
+          "double_plus_pct": 0.0636,
+          "tee_club": "9i"
+        },
+        "scratch_amateur": {
+          "bellman_ev": 3.3583,
+          "static_ev": 4.4568,
+          "adaptation_gain": 1.0985,
+          "mc_ev": 3.3248,
+          "gir_pct": 0.6972,
+          "water_pct": 0.2116,
+          "double_plus_pct": 0.1708,
+          "tee_club": "9i"
+        }
+      }
+    },
+    "tpc_sawgrass_10": {
+      "name": "TPC Sawgrass Stadium #10 (Par 4)",
+      "par": 4,
+      "yardage": 403.1,
+      "osm_way_id": 902255222,
+      "n_fw_bunkers": 1,
+      "n_gs_bunkers": 1,
+      "n_water_hazards": 4,
+      "cohorts": {
+        "tour_balanced_elite": {
+          "bellman_ev": 3.7348,
+          "static_ev": 3.8662,
+          "adaptation_gain": 0.1314,
+          "mc_ev": 4.0216,
+          "fw_pct": 0.6288,
+          "gir_pct": 0.7636,
+          "bunker_pct": 0.2516,
+          "water_pct": 0.0,
+          "birdie_pct": 0.2264,
+          "double_plus_pct": 0.0368,
+          "tee_club": "5W_Hyb",
+          "aim_xy": [
+            265.4,
+            -31.7
+          ],
+          "mean_landing_xy": [
+            271.2,
+            -40.3
+          ]
+        },
+        "tour_bomber": {
+          "bellman_ev": 3.7482,
+          "static_ev": 4.0701,
+          "adaptation_gain": 0.3219,
+          "mc_ev": 3.9972,
+          "fw_pct": 0.6932,
+          "gir_pct": 0.7696,
+          "bunker_pct": 0.1232,
+          "water_pct": 0.0,
+          "birdie_pct": 0.2436,
+          "double_plus_pct": 0.044,
+          "tee_club": "3W",
+          "aim_xy": [
+            278.2,
+            -31.7
+          ],
+          "mean_landing_xy": [
+            286.1,
+            -45.5
+          ]
+        },
+        "tour_precision": {
+          "bellman_ev": 3.782,
+          "static_ev": 3.8327,
+          "adaptation_gain": 0.0507,
+          "mc_ev": 4.0332,
+          "fw_pct": 0.866,
+          "gir_pct": 0.8044,
+          "bunker_pct": 0.0916,
+          "water_pct": 0.0,
+          "birdie_pct": 0.2236,
+          "double_plus_pct": 0.0544,
+          "tee_club": "5W_Hyb",
+          "aim_xy": [
+            255.5,
+            -49.1
+          ],
+          "mean_landing_xy": [
+            261.1,
+            -54.0
+          ]
+        },
+        "scratch_amateur": {
+          "bellman_ev": 4.1684,
+          "static_ev": 4.3579,
+          "adaptation_gain": 0.1895,
+          "mc_ev": 4.4728,
+          "fw_pct": 0.6584,
+          "gir_pct": 0.5188,
+          "bunker_pct": 0.2468,
+          "water_pct": 0.0,
+          "birdie_pct": 0.0976,
+          "double_plus_pct": 0.1196,
+          "tee_club": "5W_Hyb",
+          "aim_xy": [
+            230.2,
+            -36.7
+          ],
+          "mean_landing_xy": [
+            236.2,
+            -45.4
+          ]
+        }
+      },
+      "wind_15mph_stress": {}
+    },
+    "tpc_sawgrass_16": {
+      "name": "TPC Sawgrass Stadium #16 (Par 5)",
+      "par": 5,
+      "yardage": 513.0,
+      "osm_way_id": 902255232,
+      "n_fw_bunkers": 2,
+      "n_gs_bunkers": 4,
+      "n_water_hazards": 2,
+      "cohorts": {
+        "tour_balanced_elite": {
+          "bellman_ev": 4.1505,
+          "static_ev": 4.1694,
+          "adaptation_gain": 0.0189,
+          "mc_ev": 4.4456,
+          "fw_pct": 0.8668,
+          "gir_pct": 0.7388,
+          "bunker_pct": 0.0136,
+          "water_pct": 0.1252,
+          "birdie_pct": 0.516,
+          "double_plus_pct": 0.064,
+          "tee_club": "5W_Hyb",
+          "aim_xy": [
+            265.4,
+            -35.6
+          ],
+          "mean_landing_xy": [
+            272.3,
+            -44.5
+          ]
+        },
+        "tour_bomber": {
+          "bellman_ev": 4.2004,
+          "static_ev": 4.2205,
+          "adaptation_gain": 0.0201,
+          "mc_ev": 4.4092,
+          "fw_pct": 0.6108,
+          "gir_pct": 0.7164,
+          "bunker_pct": 0.018,
+          "water_pct": 0.1536,
+          "birdie_pct": 0.5192,
+          "double_plus_pct": 0.024,
+          "tee_club": "Driver",
+          "aim_xy": [
+            282.5,
+            -35.6
+          ],
+          "mean_landing_xy": [
+            291.0,
+            -48.7
+          ]
+        },
+        "tour_precision": {
+          "bellman_ev": 4.1954,
+          "static_ev": 4.2806,
+          "adaptation_gain": 0.0852,
+          "mc_ev": 4.5876,
+          "fw_pct": 0.8532,
+          "gir_pct": 0.6932,
+          "bunker_pct": 0.0112,
+          "water_pct": 0.1344,
+          "birdie_pct": 0.4904,
+          "double_plus_pct": 0.0888,
+          "tee_club": "3W",
+          "aim_xy": [
+            261.4,
+            -38.1
+          ],
+          "mean_landing_xy": [
+            271.0,
+            -43.0
+          ]
+        },
+        "scratch_amateur": {
+          "bellman_ev": 4.7663,
+          "static_ev": 4.7814,
+          "adaptation_gain": 0.0151,
+          "mc_ev": 4.9896,
+          "fw_pct": 0.5712,
+          "gir_pct": 0.8344,
+          "bunker_pct": 0.0652,
+          "water_pct": 0.0756,
+          "birdie_pct": 0.2408,
+          "double_plus_pct": 0.0492,
+          "tee_club": "Driver",
+          "aim_xy": [
+            243.1,
+            -45.4
+          ],
+          "mean_landing_xy": [
+            252.3,
+            -55.6
+          ]
+        }
+      },
+      "wind_15mph_stress": {}
+    },
+    "bethpage_black_18": {
+      "name": "Bethpage Black #18 (16-Bunker Par 4)",
+      "par": 4,
+      "yardage": 414.8,
+      "osm_way_id": 796936188,
+      "n_fw_bunkers": 11,
+      "n_gs_bunkers": 2,
+      "n_water_hazards": 0,
+      "cohorts": {
+        "tour_balanced_elite": {
+          "bellman_ev": 3.7115,
+          "static_ev": 3.769,
+          "adaptation_gain": 0.0575,
+          "mc_ev": 3.892,
+          "fw_pct": 0.5112,
+          "gir_pct": 0.8412,
+          "bunker_pct": 0.2684,
+          "water_pct": 0.0,
+          "birdie_pct": 0.27,
+          "double_plus_pct": 0.0248,
+          "tee_club": "3W",
+          "aim_xy": [
+            272.2,
+            3.7
+          ],
+          "mean_landing_xy": [
+            281.7,
+            -3.8
+          ]
+        },
+        "tour_bomber": {
+          "bellman_ev": 3.7307,
+          "static_ev": 3.8387,
+          "adaptation_gain": 0.108,
+          "mc_ev": 3.9572,
+          "fw_pct": 0.4272,
+          "gir_pct": 0.8052,
+          "bunker_pct": 0.3372,
+          "water_pct": 0.0,
+          "birdie_pct": 0.2256,
+          "double_plus_pct": 0.0204,
+          "tee_club": "3W",
+          "aim_xy": [
+            278.2,
+            25.7
+          ],
+          "mean_landing_xy": [
+            286.5,
+            13.7
+          ]
+        },
+        "tour_precision": {
+          "bellman_ev": 3.7985,
+          "static_ev": 3.8151,
+          "adaptation_gain": 0.0166,
+          "mc_ev": 3.9648,
+          "fw_pct": 0.45,
+          "gir_pct": 0.7928,
+          "bunker_pct": 0.2984,
+          "water_pct": 0.0,
+          "birdie_pct": 0.2276,
+          "double_plus_pct": 0.0256,
+          "tee_club": "Driver",
+          "aim_xy": [
+            267.9,
+            15.9
+          ],
+          "mean_landing_xy": [
+            280.1,
+            13.1
+          ]
+        },
+        "scratch_amateur": {
+          "bellman_ev": 4.1182,
+          "static_ev": 4.1788,
+          "adaptation_gain": 0.0606,
+          "mc_ev": 4.3196,
+          "fw_pct": 0.4036,
+          "gir_pct": 0.538,
+          "bunker_pct": 0.2916,
+          "water_pct": 0.0,
+          "birdie_pct": 0.1176,
+          "double_plus_pct": 0.0584,
+          "tee_club": "Driver",
+          "aim_xy": [
+            243.1,
+            13.5
+          ],
+          "mean_landing_xy": [
+            255.3,
+            5.9
+          ]
+        }
+      },
+      "wind_15mph_stress": {}
+    }
+  },
+  "architect_edit_sweep_bethpage_18": [
+    {
+      "edit_id": "baseline",
+      "label": "Baseline Design",
+      "description": "Unmodified hole layout under calm tour-standard conditions.",
+      "yardage": 414.8,
+      "min_landing_fw_width_yd": 21.6,
+      "field_mean_strokes": 3.7469,
+      "delta_field_strokes": 0.0,
+      "bomber_edge_strokes": 0.0678,
+      "delta_bomber_edge": 0.0,
+      "skill_separation_strokes": 0.4067,
+      "delta_skill_separation": 0.0,
+      "bomber_club": "3W",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.416,
+      "precision_fw_pct": 0.4465,
+      "bomber_bunker_pct": 0.3325,
+      "precision_bunker_pct": 0.2945,
+      "scratch_ev": 4.1182,
+      "elite_ev": 3.7115
+    },
+    {
+      "edit_id": "pinch_landing_25pct",
+      "label": "Fairway Pinch (-25%)",
+      "description": "Narrow fairway corridor by 25% across 257-327 yd.",
+      "yardage": 414.8,
+      "min_landing_fw_width_yd": 16.3,
+      "field_mean_strokes": 3.7652,
+      "delta_field_strokes": 0.0183,
+      "bomber_edge_strokes": 0.0755,
+      "delta_bomber_edge": 0.0077,
+      "skill_separation_strokes": 0.3777,
+      "delta_skill_separation": -0.029,
+      "bomber_club": "5W_Hyb",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.4145,
+      "precision_fw_pct": 0.423,
+      "bomber_bunker_pct": 0.258,
+      "precision_bunker_pct": 0.2775,
+      "scratch_ev": 4.1181,
+      "elite_ev": 3.7404
+    },
+    {
+      "edit_id": "bomber_right_bunker",
+      "label": "Right Bomber Bunker",
+      "description": "Add strategic fade-catching fairway bunker at (304, -6).",
+      "yardage": 414.8,
+      "min_landing_fw_width_yd": 16.9,
+      "field_mean_strokes": 3.753,
+      "delta_field_strokes": 0.0061,
+      "bomber_edge_strokes": 0.0495,
+      "delta_bomber_edge": -0.0183,
+      "skill_separation_strokes": 0.4067,
+      "delta_skill_separation": 0.0,
+      "bomber_club": "3W",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.415,
+      "precision_fw_pct": 0.458,
+      "bomber_bunker_pct": 0.339,
+      "precision_bunker_pct": 0.2815,
+      "scratch_ev": 4.1182,
+      "elite_ev": 3.7115
+    },
+    {
+      "edit_id": "bomber_left_bunker",
+      "label": "Left Line Bunker",
+      "description": "Add aggressive-line fairway bunker at (296, +14).",
+      "yardage": 414.8,
+      "min_landing_fw_width_yd": 14.5,
+      "field_mean_strokes": 3.7659,
+      "delta_field_strokes": 0.019,
+      "bomber_edge_strokes": 0.0595,
+      "delta_bomber_edge": -0.0083,
+      "skill_separation_strokes": 0.3919,
+      "delta_skill_separation": -0.0148,
+      "bomber_club": "5W_Hyb",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.4535,
+      "precision_fw_pct": 0.4365,
+      "bomber_bunker_pct": 0.3085,
+      "precision_bunker_pct": 0.366,
+      "scratch_ev": 4.1182,
+      "elite_ev": 3.7263
+    },
+    {
+      "edit_id": "right_lateral_water",
+      "label": "Right Lateral Water",
+      "description": "Introduce lateral water guarding right misses around 300 yd.",
+      "yardage": 414.8,
+      "min_landing_fw_width_yd": 21.6,
+      "field_mean_strokes": 3.7763,
+      "delta_field_strokes": 0.0294,
+      "bomber_edge_strokes": 0.0479,
+      "delta_bomber_edge": -0.0199,
+      "skill_separation_strokes": 0.3561,
+      "delta_skill_separation": -0.0506,
+      "bomber_club": "3W",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.4405,
+      "precision_fw_pct": 0.461,
+      "bomber_bunker_pct": 0.285,
+      "precision_bunker_pct": 0.253,
+      "scratch_ev": 4.1182,
+      "elite_ev": 3.7621
+    },
+    {
+      "edit_id": "tee_back_25yd",
+      "label": "Back Tee (+25 yd)",
+      "description": "Extend championship tee box by +25 yards.",
+      "yardage": 439.8,
+      "min_landing_fw_width_yd": 21.6,
+      "field_mean_strokes": 3.8233,
+      "delta_field_strokes": 0.0764,
+      "bomber_edge_strokes": 0.0378,
+      "delta_bomber_edge": -0.03,
+      "skill_separation_strokes": 0.4283,
+      "delta_skill_separation": 0.0216,
+      "bomber_club": "5W_Hyb",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.4415,
+      "precision_fw_pct": 0.4145,
+      "bomber_bunker_pct": 0.156,
+      "precision_bunker_pct": 0.1715,
+      "scratch_ev": 4.2026,
+      "elite_ev": 3.7743
+    },
+    {
+      "edit_id": "tucked_sunday_pin",
+      "label": "Tucked Sunday Pin",
+      "description": "Shift pin near edge of green complex (+5 yd deep, -6 yd right).",
+      "yardage": 417.9,
+      "min_landing_fw_width_yd": 21.6,
+      "field_mean_strokes": 3.7952,
+      "delta_field_strokes": 0.0483,
+      "bomber_edge_strokes": 0.0674,
+      "delta_bomber_edge": -0.0004,
+      "skill_separation_strokes": 0.3887,
+      "delta_skill_separation": -0.018,
+      "bomber_club": "3W",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.4215,
+      "precision_fw_pct": 0.447,
+      "bomber_bunker_pct": 0.3385,
+      "precision_bunker_pct": 0.284,
+      "scratch_ev": 4.1465,
+      "elite_ev": 3.7578
+    },
+    {
+      "edit_id": "major_firm_rough",
+      "label": "Major Setup (Firm+Rough)",
+      "description": "Tournament firmness (firm_major 1.55x roll) and thick major rough (1.35x penalty).",
+      "yardage": 414.8,
+      "min_landing_fw_width_yd": 21.6,
+      "field_mean_strokes": 3.7393,
+      "delta_field_strokes": -0.0076,
+      "bomber_edge_strokes": 0.0107,
+      "delta_bomber_edge": -0.0571,
+      "skill_separation_strokes": 0.4607,
+      "delta_skill_separation": 0.054,
+      "bomber_club": "3W",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "bomber_fw_pct": 0.4215,
+      "precision_fw_pct": 0.472,
+      "bomber_bunker_pct": 0.357,
+      "precision_bunker_pct": 0.2935,
+      "scratch_ev": 4.1729,
+      "elite_ev": 3.7122
+    }
+  ],
+  "pareto_optimization_canonical_par4": {
+    "target_score": 4.05,
+    "n_generations": 7,
+    "pop_size": 16,
+    "n_evaluations": 128,
+    "n_feasible": 72,
+    "n_pareto_optimal": 11,
+    "baseline": {
+      "design_id": 0,
+      "params": {
+        "bunker_a_x": 292.0,
+        "bunker_a_y": 18.3,
+        "bunker_a_rx": 10.0,
+        "bunker_b_x": 304.0,
+        "bunker_b_y": -17.7,
+        "pinch_factor": 1.0,
+        "tee_shift_yd": 0.0
+      },
+      "bomber_bias_abs": 0.0212,
+      "bomber_edge_signed": 0.0212,
+      "skill_separation": 0.3644,
+      "field_expected_strokes": 3.8567,
+      "target_score_error": 0.1933,
+      "min_landing_fw_width_yd": 24.5,
+      "precision_penalty_rate": 0.0086,
+      "scratch_over_par": 0.1991,
+      "bomber_club": "Driver",
+      "precision_club": "Driver",
+      "strategic_variety": true,
+      "feasible": true,
+      "verified_reports": {
+        "tour_balanced_elite": {
+          "bellman_ev": 3.8207,
+          "mc_ev": 4.0292,
+          "fw_pct": 0.5676,
+          "gir_pct": 0.744,
+          "bunker_pct": 0.248,
+          "tee_club": "Driver",
+          "aim_y": 13.5
+        },
+        "tour_bomber": {
+          "bellman_ev": 3.83,
+          "mc_ev": 4.0912,
+          "fw_pct": 0.4752,
+          "gir_pct": 0.6888,
+          "bunker_pct": 0.1472,
+          "tee_club": "3W",
+          "aim_y": -1.2
+        },
+        "tour_precision": {
+          "bellman_ev": 3.8691,
+          "mc_ev": 4.156,
+          "fw_pct": 0.8616,
+          "gir_pct": 0.6984,
+          "bunker_pct": 0.1384,
+          "tee_club": "5W_Hyb",
+          "aim_y": 6.1
+        },
+        "scratch_amateur": {
+          "bellman_ev": 4.1748,
+          "mc_ev": 4.4684,
+          "fw_pct": 0.5068,
+          "gir_pct": 0.4312,
+          "bunker_pct": 0.1776,
+          "tee_club": "Driver",
+          "aim_y": -3.7
+        }
+      }
+    },
+    "recommended": {
+      "neutralizer": {
+        "design_id": 118,
+        "params": {
+          "bunker_a_x": 296.1,
+          "bunker_a_y": -21.7,
+          "bunker_a_rx": 12.0,
+          "bunker_b_x": 272.5,
+          "bunker_b_y": 17.9,
+          "pinch_factor": 0.795,
+          "tee_shift_yd": 22.0
+        },
+        "bomber_bias_abs": 0.0,
+        "bomber_edge_signed": 0.0,
+        "skill_separation": 0.421,
+        "field_expected_strokes": 3.9129,
+        "target_score_error": 0.1371,
+        "min_landing_fw_width_yd": 23.4,
+        "precision_penalty_rate": 0.0026,
+        "scratch_over_par": 0.2999,
+        "bomber_club": "3W",
+        "precision_club": "Driver",
+        "strategic_variety": true,
+        "feasible": true,
+        "verified_reports": {
+          "tour_balanced_elite": {
+            "bellman_ev": 3.8797,
+            "mc_ev": 4.1564,
+            "fw_pct": 0.5004,
+            "gir_pct": 0.6252,
+            "bunker_pct": 0.1456,
+            "tee_club": "5W_Hyb",
+            "aim_y": -6.1
+          },
+          "tour_bomber": {
+            "bellman_ev": 3.9228,
+            "mc_ev": 4.2196,
+            "fw_pct": 0.5416,
+            "gir_pct": 0.5996,
+            "bunker_pct": 0.1636,
+            "tee_club": "5W_Hyb",
+            "aim_y": 1.2
+          },
+          "tour_precision": {
+            "bellman_ev": 3.9205,
+            "mc_ev": 4.184,
+            "fw_pct": 0.5652,
+            "gir_pct": 0.62,
+            "bunker_pct": 0.1708,
+            "tee_club": "Driver",
+            "aim_y": -6.1
+          },
+          "scratch_amateur": {
+            "bellman_ev": 4.2833,
+            "mc_ev": 4.538,
+            "fw_pct": 0.5552,
+            "gir_pct": 0.3772,
+            "bunker_pct": 0.164,
+            "tee_club": "Driver",
+            "aim_y": 18.4
+          }
+        }
+      },
+      "skill_separator": {
+        "design_id": 67,
+        "params": {
+          "bunker_a_x": 325.9,
+          "bunker_a_y": -6.6,
+          "bunker_a_rx": 14.0,
+          "bunker_b_x": 294.0,
+          "bunker_b_y": 13.3,
+          "pinch_factor": 0.68,
+          "tee_shift_yd": 21.1
+        },
+        "bomber_bias_abs": 0.0093,
+        "bomber_edge_signed": 0.0093,
+        "skill_separation": 0.4473,
+        "field_expected_strokes": 3.9077,
+        "target_score_error": 0.1423,
+        "min_landing_fw_width_yd": 17.2,
+        "precision_penalty_rate": 0.0001,
+        "scratch_over_par": 0.3274,
+        "bomber_club": "Driver",
+        "precision_club": "Driver",
+        "strategic_variety": false,
+        "feasible": true,
+        "verified_reports": {
+          "tour_balanced_elite": {
+            "bellman_ev": 3.8815,
+            "mc_ev": 4.1424,
+            "fw_pct": 0.498,
+            "gir_pct": 0.6396,
+            "bunker_pct": 0.1364,
+            "tee_club": "5W_Hyb",
+            "aim_y": -6.1
+          },
+          "tour_bomber": {
+            "bellman_ev": 3.9236,
+            "mc_ev": 4.204,
+            "fw_pct": 0.5268,
+            "gir_pct": 0.6144,
+            "bunker_pct": 0.1436,
+            "tee_club": "5W_Hyb",
+            "aim_y": 1.2
+          },
+          "tour_precision": {
+            "bellman_ev": 3.9167,
+            "mc_ev": 4.158,
+            "fw_pct": 0.5468,
+            "gir_pct": 0.6396,
+            "bunker_pct": 0.1364,
+            "tee_club": "Driver",
+            "aim_y": -6.1
+          },
+          "scratch_amateur": {
+            "bellman_ev": 4.2898,
+            "mc_ev": 4.5388,
+            "fw_pct": 0.532,
+            "gir_pct": 0.3824,
+            "bunker_pct": 0.1624,
+            "tee_club": "Driver",
+            "aim_y": 18.4
+          }
+        }
+      },
+      "balanced_knee": {
+        "design_id": 118,
+        "params": {
+          "bunker_a_x": 296.1,
+          "bunker_a_y": -21.7,
+          "bunker_a_rx": 12.0,
+          "bunker_b_x": 272.5,
+          "bunker_b_y": 17.9,
+          "pinch_factor": 0.795,
+          "tee_shift_yd": 22.0
+        },
+        "bomber_bias_abs": 0.0,
+        "bomber_edge_signed": 0.0,
+        "skill_separation": 0.421,
+        "field_expected_strokes": 3.9129,
+        "target_score_error": 0.1371,
+        "min_landing_fw_width_yd": 23.4,
+        "precision_penalty_rate": 0.0026,
+        "scratch_over_par": 0.2999,
+        "bomber_club": "3W",
+        "precision_club": "Driver",
+        "strategic_variety": true,
+        "feasible": true,
+        "verified_reports": {
+          "tour_balanced_elite": {
+            "bellman_ev": 3.8797,
+            "mc_ev": 4.1564,
+            "fw_pct": 0.5004,
+            "gir_pct": 0.6252,
+            "bunker_pct": 0.1456,
+            "tee_club": "5W_Hyb",
+            "aim_y": -6.1
+          },
+          "tour_bomber": {
+            "bellman_ev": 3.9228,
+            "mc_ev": 4.2196,
+            "fw_pct": 0.5416,
+            "gir_pct": 0.5996,
+            "bunker_pct": 0.1636,
+            "tee_club": "5W_Hyb",
+            "aim_y": 1.2
+          },
+          "tour_precision": {
+            "bellman_ev": 3.9205,
+            "mc_ev": 4.184,
+            "fw_pct": 0.5652,
+            "gir_pct": 0.62,
+            "bunker_pct": 0.1708,
+            "tee_club": "Driver",
+            "aim_y": -6.1
+          },
+          "scratch_amateur": {
+            "bellman_ev": 4.2833,
+            "mc_ev": 4.538,
+            "fw_pct": 0.5552,
+            "gir_pct": 0.3772,
+            "bunker_pct": 0.164,
+            "tee_club": "Driver",
+            "aim_y": 18.4
+          }
+        }
+      }
+    },
+    "frontier_summary": [
+      {
+        "design_id": 118,
+        "bomber_bias_abs": 0.0,
+        "bomber_edge_signed": 0.0,
+        "skill_separation": 0.421,
+        "field_expected_strokes": 3.9129,
+        "bomber_club": "3W",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 58,
+        "bomber_bias_abs": 0.0039,
+        "bomber_edge_signed": 0.0039,
+        "skill_separation": 0.3821,
+        "field_expected_strokes": 3.9256,
+        "bomber_club": "Driver",
+        "precision_club": "5W_Hyb"
+      },
+      {
+        "design_id": 115,
+        "bomber_bias_abs": 0.0052,
+        "bomber_edge_signed": -0.0052,
+        "skill_separation": 0.4439,
+        "field_expected_strokes": 3.9024,
+        "bomber_club": "3W",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 77,
+        "bomber_bias_abs": 0.0064,
+        "bomber_edge_signed": -0.0064,
+        "skill_separation": 0.4099,
+        "field_expected_strokes": 3.9199,
+        "bomber_club": "3W",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 122,
+        "bomber_bias_abs": 0.007,
+        "bomber_edge_signed": 0.007,
+        "skill_separation": 0.4374,
+        "field_expected_strokes": 3.9108,
+        "bomber_club": "3W",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 67,
+        "bomber_bias_abs": 0.0093,
+        "bomber_edge_signed": 0.0093,
+        "skill_separation": 0.4473,
+        "field_expected_strokes": 3.9077,
+        "bomber_club": "Driver",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 107,
+        "bomber_bias_abs": 0.0119,
+        "bomber_edge_signed": 0.0119,
+        "skill_separation": 0.4256,
+        "field_expected_strokes": 3.9349,
+        "bomber_club": "5W_Hyb",
+        "precision_club": "3W"
+      },
+      {
+        "design_id": 25,
+        "bomber_bias_abs": 0.0122,
+        "bomber_edge_signed": 0.0122,
+        "skill_separation": 0.4426,
+        "field_expected_strokes": 3.9097,
+        "bomber_club": "3W",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 103,
+        "bomber_bias_abs": 0.0145,
+        "bomber_edge_signed": 0.0145,
+        "skill_separation": 0.4437,
+        "field_expected_strokes": 3.9112,
+        "bomber_club": "3W",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 119,
+        "bomber_bias_abs": 0.0159,
+        "bomber_edge_signed": 0.0159,
+        "skill_separation": 0.4414,
+        "field_expected_strokes": 3.9115,
+        "bomber_club": "Driver",
+        "precision_club": "Driver"
+      },
+      {
+        "design_id": 70,
+        "bomber_bias_abs": 0.018,
+        "bomber_edge_signed": 0.018,
+        "skill_separation": 0.4429,
+        "field_expected_strokes": 3.9116,
+        "bomber_club": "Driver",
+        "precision_club": "Driver"
+      }
+    ]
+  }
+}
